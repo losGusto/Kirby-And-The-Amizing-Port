@@ -271,13 +271,19 @@ package com.kirbyport
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RadialGradient
 import android.graphics.RectF
+import android.graphics.Shader
 import android.graphics.Typeface
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import kotlin.math.abs
 import kotlin.math.hypot
+import kotlin.math.min
 
 class TouchOverlay(
     context: Context,
@@ -289,43 +295,54 @@ class TouchOverlay(
     private class Btn(val id: String, val label: String, val cx: Float, val cy: Float,
                       val rw: Float, val rh: Float, val round: Boolean)
 
+    private val prefs = context.getSharedPreferences("k", 0)
+    private var useStick = prefs.getBoolean("analog", false)
+
     private val btns = mutableListOf<Btn>()
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 4f }
+    private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE; textAlign = Paint.Align.CENTER; typeface = Typeface.DEFAULT_BOLD
     }
 
+    private var u = 1f
     private var dcx = 0f
     private var dcy = 0f
     private var dr = 0f
     private var dx = 0
     private var dy = 0
+    private var tx = 0f   // posição do polegar do analógico (relativa ao centro)
+    private var ty = 0f
     private val down = HashSet<String>()
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
-        val u = h / 100f
-        dcx = u * 24; dcy = h - u * 34; dr = u * 22
+        u = h / 100f
+        dcx = u * 26; dcy = h - u * 34; dr = u * 21
         btns.clear()
-        btns += Btn("A", "A", w - u * 14, h - u * 46, u * 11, u * 11, true)
-        btns += Btn("B", "B", w - u * 36, h - u * 28, u * 11, u * 11, true)
-        btns += Btn("L", "L", u * 16, u * 9, u * 14, u * 7, false)
-        btns += Btn("R", "R", w - u * 16, u * 9, u * 14, u * 7, false)
+        btns += Btn("A", "A", w - u * 13, h - u * 44, u * 11, u * 11, true)
+        btns += Btn("B", "B", w - u * 35, h - u * 27, u * 11, u * 11, true)
+        btns += Btn("L", "L", u * 17, u * 9, u * 15, u * 7, false)
+        btns += Btn("R", "R", w - u * 17, u * 9, u * 15, u * 7, false)
         btns += Btn("SELECT", "SELECT", w / 2f - u * 15, h - u * 8, u * 12, u * 5, false)
         btns += Btn("START", "START", w / 2f + u * 15, h - u * 8, u * 12, u * 5, false)
-        btns += Btn("FF", ">>", w / 2f, u * 9, u * 9, u * 6, false)
-        txt.textSize = u * 5f
+        btns += Btn("MODE", "", w / 2f - u * 13, u * 9, u * 12, u * 6, false)
+        btns += Btn("FF", "2x >>", w / 2f + u * 13, u * 9, u * 12, u * 6, false)
+        txt.textSize = u * 5.2f
+        line.strokeWidth = u * 0.5f
     }
 
     private fun hit(b: Btn, x: Float, y: Float): Boolean =
-        if (b.round) hypot(x - b.cx, y - b.cy) <= b.rw * 1.2f
-        else abs(x - b.cx) <= b.rw * 1.1f && abs(y - b.cy) <= b.rh * 1.3f
+        if (b.round) hypot(x - b.cx, y - b.cy) <= b.rw * 1.25f
+        else abs(x - b.cx) <= b.rw * 1.1f && abs(y - b.cy) <= b.rh * 1.4f
 
     override fun onTouchEvent(e: MotionEvent): Boolean {
         val up = e.actionMasked == MotionEvent.ACTION_UP || e.actionMasked == MotionEvent.ACTION_CANCEL
         val now = HashSet<String>()
         var nx = 0
         var ny = 0
+        var stickActive = false
+        var sx = 0f
+        var sy = 0f
 
         if (!up) {
             for (i in 0 until e.pointerCount) {
@@ -334,7 +351,21 @@ class TouchOverlay(
                 val y = e.getY(i)
                 val ddx = x - dcx
                 val ddy = y - dcy
-                if (hypot(ddx, ddy) <= dr * 1.6f) {
+                val dist = hypot(ddx, ddy)
+
+                if (useStick) {
+                    if (dist <= dr * 2.2f) {
+                        stickActive = true
+                        val m = min(dist, dr)
+                        val ux = if (dist > 0) ddx / dist else 0f
+                        val uy = if (dist > 0) ddy / dist else 0f
+                        sx = ux * m; sy = uy * m
+                        if (dist > dr * 0.3f) {
+                            if (ux > 0.38f) nx = 1 else if (ux < -0.38f) nx = -1
+                            if (uy > 0.38f) ny = 1 else if (uy < -0.38f) ny = -1
+                        }
+                    }
+                } else if (dist <= dr * 1.6f) {
                     val dead = dr * 0.28f
                     if (ddx > dead) nx = 1 else if (ddx < -dead) nx = -1
                     if (ddy > dead) ny = 1 else if (ddy < -dead) ny = -1
@@ -344,13 +375,27 @@ class TouchOverlay(
         }
 
         for (id in now) if (id !in down) {
-            if (id == "FF") onFast() else onKey(id, true)
+            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+            when (id) {
+                "FF" -> onFast()
+                "MODE" -> {
+                    useStick = !useStick
+                    prefs.edit().putBoolean("analog", useStick).apply()
+                    nx = 0; ny = 0
+                }
+                else -> onKey(id, true)
+            }
         }
-        for (id in down) if (id !in now && id != "FF") onKey(id, false)
+        for (id in down) if (id !in now && id != "FF" && id != "MODE") onKey(id, false)
         down.clear()
         down.addAll(now)
 
+        tx = sx; ty = sy
+        if (!stickActive) { tx = 0f; ty = 0f }
+
         if (nx != dx || ny != dy) {
+            if ((nx != 0 || ny != 0) && dx == 0 && dy == 0)
+                performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
             dx = nx; dy = ny
             onDpad(dx, dy)
         }
@@ -358,40 +403,120 @@ class TouchOverlay(
         return true
     }
 
-    override fun onDraw(c: Canvas) {
-        // D-pad
-        fill.color = Color.argb(70, 255, 255, 255)
-        c.drawCircle(dcx, dcy, dr * 1.15f, fill)
-        line.color = Color.argb(150, 255, 255, 255)
-        c.drawCircle(dcx, dcy, dr * 1.15f, line)
-        fill.color = Color.argb(150, 255, 61, 127)
-        val a = dr * 0.55f
-        if (dx < 0) c.drawCircle(dcx - a, dcy, dr * 0.35f, fill)
-        if (dx > 0) c.drawCircle(dcx + a, dcy, dr * 0.35f, fill)
-        if (dy < 0) c.drawCircle(dcx, dcy - a, dr * 0.35f, fill)
-        if (dy > 0) c.drawCircle(dcx, dcy + a, dr * 0.35f, fill)
-        line.color = Color.argb(180, 255, 255, 255)
-        c.drawLine(dcx - dr, dcy, dcx + dr, dcy, line)
-        c.drawLine(dcx, dcy - dr, dcx, dcy + dr, line)
+    private fun colors(id: String, on: Boolean): Pair<Int, Int> = when (id) {
+        "A" -> if (on) Pair(Color.argb(240, 255, 140, 160), Color.argb(240, 220, 50, 85))
+               else Pair(Color.argb(215, 255, 100, 130), Color.argb(215, 190, 30, 70))
+        "B" -> if (on) Pair(Color.argb(240, 255, 235, 140), Color.argb(240, 235, 160, 30))
+               else Pair(Color.argb(215, 255, 205, 90), Color.argb(215, 215, 140, 20))
+        else -> if (on) Pair(Color.argb(240, 255, 130, 180), Color.argb(240, 200, 60, 120))
+                else Pair(Color.argb(205, 170, 180, 205), Color.argb(205, 70, 78, 105))
+    }
 
-        // Botões
-        for (b in btns) {
-            val on = b.id in down
-            fill.color = if (on) Color.argb(190, 255, 61, 127) else Color.argb(90, 255, 255, 255)
-            line.color = Color.argb(170, 255, 255, 255)
-            if (b.round) {
-                c.drawCircle(b.cx, b.cy, b.rw, fill)
-                c.drawCircle(b.cx, b.cy, b.rw, line)
-            } else {
-                val r = RectF(b.cx - b.rw, b.cy - b.rh, b.cx + b.rw, b.cy + b.rh)
-                c.drawRoundRect(r, b.rh, b.rh, fill)
-                c.drawRoundRect(r, b.rh, b.rh, line)
-            }
-            val saved = txt.textSize
-            if (!b.round && b.rh < height * 0.06f) txt.textSize = saved * 0.6f
+    private fun drawBtn(c: Canvas, b: Btn) {
+        val on = b.id in down
+        val k = if (on) 0.93f else 1f
+        val (c1, c2) = colors(b.id, on)
+        if (b.round) {
+            val r = b.rw * k
+            fill.shader = null
+            fill.color = Color.argb(90, 0, 0, 0)
+            c.drawCircle(b.cx, b.cy + u * 1.1f, r, fill)
+            fill.shader = RadialGradient(b.cx - r * 0.3f, b.cy - r * 0.35f, r * 1.4f, c1, c2, Shader.TileMode.CLAMP)
+            c.drawCircle(b.cx, b.cy, r, fill)
+            fill.shader = null
+            line.color = Color.argb(200, 255, 255, 255)
+            c.drawCircle(b.cx, b.cy, r, line)
+            txt.textSize = u * 6.5f
             c.drawText(b.label, b.cx, b.cy + txt.textSize * 0.35f, txt)
-            txt.textSize = saved
+        } else {
+            val rw = b.rw * k
+            val rh = b.rh * k
+            val r = RectF(b.cx - rw, b.cy - rh, b.cx + rw, b.cy + rh)
+            fill.shader = null
+            fill.color = Color.argb(80, 0, 0, 0)
+            c.drawRoundRect(RectF(r.left, r.top + u, r.right, r.bottom + u), rh, rh, fill)
+            fill.shader = LinearGradient(0f, r.top, 0f, r.bottom, c1, c2, Shader.TileMode.CLAMP)
+            c.drawRoundRect(r, rh, rh, fill)
+            fill.shader = null
+            line.color = Color.argb(170, 255, 255, 255)
+            c.drawRoundRect(r, rh, rh, line)
+            val label = if (b.id == "MODE") (if (useStick) "ANALÓGICO" else "D-PAD") else b.label
+            txt.textSize = if (b.id == "L" || b.id == "R") u * 5.5f else u * 3.3f
+            c.drawText(label, b.cx, b.cy + txt.textSize * 0.35f, txt)
         }
+        txt.textSize = u * 5.2f
+    }
+
+    private fun drawDpad(c: Canvas) {
+        // base
+        fill.shader = null
+        fill.color = Color.argb(55, 255, 255, 255)
+        c.drawCircle(dcx, dcy, dr * 1.25f, fill)
+        line.color = Color.argb(120, 255, 255, 255)
+        c.drawCircle(dcx, dcy, dr * 1.25f, line)
+
+        val t = dr * 0.34f   // meia espessura
+        val l = dr * 1.0f    // meio comprimento
+        fill.shader = LinearGradient(dcx - l, dcy - l, dcx + l, dcy + l,
+            Color.argb(215, 175, 185, 210), Color.argb(215, 70, 78, 105), Shader.TileMode.CLAMP)
+        c.drawRoundRect(RectF(dcx - l, dcy - t, dcx + l, dcy + t), t * 0.6f, t * 0.6f, fill)
+        c.drawRoundRect(RectF(dcx - t, dcy - l, dcx + t, dcy + l), t * 0.6f, t * 0.6f, fill)
+        fill.shader = null
+
+        // setas e destaque
+        val hi = Color.argb(235, 255, 70, 130)
+        val lo = Color.argb(150, 255, 255, 255)
+        fun arrow(ax: Float, ay: Float, ddx: Float, ddy: Float, active: Boolean) {
+            fill.color = if (active) hi else lo
+            if (active) c.drawCircle(ax, ay, t * 0.95f, fill.also { it.color = Color.argb(120, 255, 70, 130) })
+            fill.color = if (active) Color.WHITE else lo
+            val p = Path()
+            val s = t * 0.5f
+            if (ddx != 0f) {
+                p.moveTo(ax + ddx * s, ay); p.lineTo(ax - ddx * s, ay - s); p.lineTo(ax - ddx * s, ay + s)
+            } else {
+                p.moveTo(ax, ay + ddy * s); p.lineTo(ax - s, ay - ddy * s); p.lineTo(ax + s, ay - ddy * s)
+            }
+            p.close()
+            c.drawPath(p, fill)
+        }
+        val o = l * 0.68f
+        arrow(dcx - o, dcy, -1f, 0f, dx < 0)
+        arrow(dcx + o, dcy, 1f, 0f, dx > 0)
+        arrow(dcx, dcy - o, 0f, -1f, dy < 0)
+        arrow(dcx, dcy + o, 0f, 1f, dy > 0)
+    }
+
+    private fun drawStick(c: Canvas) {
+        fill.shader = RadialGradient(dcx, dcy, dr * 1.3f,
+            Color.argb(70, 255, 255, 255), Color.argb(35, 255, 255, 255), Shader.TileMode.CLAMP)
+        c.drawCircle(dcx, dcy, dr * 1.25f, fill)
+        fill.shader = null
+        line.color = Color.argb(150, 255, 255, 255)
+        c.drawCircle(dcx, dcy, dr * 1.25f, line)
+        line.color = Color.argb(70, 255, 255, 255)
+        c.drawCircle(dcx, dcy, dr * 0.7f, line)
+
+        val px = dcx + tx * 0.95f
+        val py = dcy + ty * 0.95f
+        val r = dr * 0.55f
+        val active = dx != 0 || dy != 0
+        fill.color = Color.argb(90, 0, 0, 0)
+        c.drawCircle(px, py + u * 1.2f, r, fill)
+        val c1 = if (active) Color.argb(240, 255, 130, 175) else Color.argb(225, 190, 198, 222)
+        val c2 = if (active) Color.argb(240, 210, 45, 105) else Color.argb(225, 70, 78, 105)
+        fill.shader = RadialGradient(px - r * 0.3f, py - r * 0.35f, r * 1.4f, c1, c2, Shader.TileMode.CLAMP)
+        c.drawCircle(px, py, r, fill)
+        fill.shader = null
+        line.color = Color.argb(200, 255, 255, 255)
+        c.drawCircle(px, py, r, line)
+        line.color = Color.argb(90, 255, 255, 255)
+        c.drawCircle(px, py, r * 0.55f, line)
+    }
+
+    override fun onDraw(c: Canvas) {
+        if (useStick) drawStick(c) else drawDpad(c)
+        for (b in btns) drawBtn(c, b)
     }
 }
 EOF
