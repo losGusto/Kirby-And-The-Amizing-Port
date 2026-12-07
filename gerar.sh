@@ -58,6 +58,8 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def runNumber = Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+
 android {
     namespace 'com.kirbyport'
     compileSdk 34
@@ -66,8 +68,8 @@ android {
         applicationId "com.kirbyport"
         minSdk 21
         targetSdk 34
-        versionCode (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
-        versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+        versionCode = runNumber
+        versionName = "1.0." + runNumber
         ndk { abiFilters 'arm64-v8a' }
     }
 
