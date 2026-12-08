@@ -30,8 +30,15 @@ jobs:
         with:
           gradle-version: 8.5
 
+      # Tenta até 4 vezes: o Maven às vezes responde "429 Too Many Requests"
       - name: Compilar (release)
-        run: gradle assembleRelease --no-daemon
+        run: |
+          for i in 1 2 3 4; do
+            gradle assembleRelease --no-daemon && exit 0
+            echo "Tentativa $i falhou. Aguardando antes de tentar de novo..."
+            sleep $((i * 30))
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
