@@ -4016,19 +4016,19 @@ class TouchOverlay(
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
         u = h / 100f
-        dcx = u * 20; dcy = u * 79; dr = u * 14
+        dcx = u * 21; dcy = u * 76; dr = u * 17
         btns.clear()
-        btns += Btn("A", w - u * 29.9f, u * 70.3f, u * 8, u * 8, true)
-        btns += Btn("B", w - u * 14.6f, u * 86.8f, u * 10, u * 10, true)
-        btns += Btn("L", u * 11f, u * 56.4f, u * 6.4f, u * 6.4f, true)
-        btns += Btn("R", w - u * 11f, u * 56.4f, u * 6.4f, u * 6.4f, true)
-        btns += Btn("SELECT", w / 2f - u * 10.4f, u * 93.2f, u * 8.7f, u * 2.7f, false)
-        btns += Btn("START", w / 2f + u * 10.4f, u * 93.2f, u * 8.7f, u * 2.7f, false)
-        btns += Btn("MODE", u * 6.9f, u * 6.9f, u * 4.3f, u * 4.3f, true)
-        btns += Btn("FF", u * 17f, u * 6.9f, u * 4.3f, u * 4.3f, true)
-        btns += Btn("EXIT", u * 26.7f, u * 6.9f, u * 4.3f, u * 4.3f, true)
-        btns += Btn("SAVE", w - u * 16.8f, u * 6.9f, u * 4.3f, u * 4.3f, true)
-        btns += Btn("LOAD", w - u * 7.1f, u * 6.9f, u * 4.3f, u * 4.3f, true)
+        btns += Btn("A", w - u * 33f, u * 66f, u * 10, u * 10, true)
+        btns += Btn("B", w - u * 15.5f, u * 83f, u * 12.5f, u * 12.5f, true)
+        btns += Btn("L", u * 11f, u * 51f, u * 8f, u * 8f, true)
+        btns += Btn("R", w - u * 11f, u * 51f, u * 8f, u * 8f, true)
+        btns += Btn("SELECT", w / 2f - u * 12.5f, u * 94f, u * 10.5f, u * 3.2f, false)
+        btns += Btn("START", w / 2f + u * 12.5f, u * 94f, u * 10.5f, u * 3.2f, false)
+        btns += Btn("MODE", u * 6.9f, u * 6.5f, u * 5f, u * 5f, true)
+        btns += Btn("FF", u * 17f, u * 6.5f, u * 5f, u * 5f, true)
+        btns += Btn("EXIT", u * 26.7f, u * 6.5f, u * 5f, u * 5f, true)
+        btns += Btn("SAVE", w - u * 17f, u * 6.5f, u * 5f, u * 5f, true)
+        btns += Btn("LOAD", w - u * 7f, u * 6.5f, u * 5f, u * 5f, true)
         line.strokeWidth = u * 0.5f
         ip.strokeWidth = u * 0.7f
         lp.textSize = u * 2.4f
@@ -4181,7 +4181,7 @@ class TouchOverlay(
         c.drawCircle(b.cx, b.cy, b.rw, fill)
         val active = (b.id == "FF" && fastOn) || (b.id == "MODE" && useStick)
         ip.color = if (active) Color.parseColor("#FF5C9A") else ICON
-        val s = u * 1.9f
+        val s = u * 2.2f
         when (b.id) {
             "MODE" -> {
                 c.drawCircle(b.cx, b.cy, s * 0.62f, ip)
@@ -4455,11 +4455,11 @@ class GameActivity : AppCompatActivity() {
                 root.viewTreeObserver.removeOnGlobalLayoutListener(this)
                 val u = root.height / 100f
                 val pad = (u * 0.9f).toInt()
-                val gh = (u * 74f).toInt()
+                val gh = (u * 83f).toInt()
                 val gw = (gh * 1.5f).toInt()
                 val lp = FrameLayout.LayoutParams(gw + pad * 2, gh + pad * 2)
                 lp.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-                lp.topMargin = (u * 12f).toInt()
+                lp.topMargin = (u * 8.5f).toInt()
                 frame.layoutParams = lp
                 frame.setPadding(pad, pad, pad, pad)
             }
