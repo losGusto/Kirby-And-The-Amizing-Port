@@ -6939,6 +6939,165 @@ kCvBNeSdqIzACwXL1lShjI+tJuEoxkHfpn0ryVY3ApPmz6n86jc4pbr0pZAwDg47fyrwVZOa0TXgn0qE
 E5G+9eM46npWifemErlsqPcmtcx65zWjj1rQ60265b77mtVlZmmkrlhrO1ZWYpqS6zNZWVlclX//2Q==
 B64
 
+# ---------- D-pad (pixel art embutida) ----------
+mkdir -p "$P/res/drawable-nodpi"
+base64 -d > "$P/res/drawable-nodpi/dpad.png" <<'B64'
+iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAMAAAD6TlWYAAADAFBMVEUAAACyyeiqtdwpJkvNxuKpvOGSpdR9iMO70uzL2O7b5/To
+5PKMmMuBjMUhHUNkaqP+3WLQwt5vd6rn2+2nqdEqJ0xHSW02NVpcYpwAAFV5hbfGvNxVW5iNmLfGdzaFibbkyeJSVHU6O2NiaJwu
+Kk4vKUvn8vweG0L+4mf2tk1dZKDEvuDwqkYcGDycsd392VtVVVU9PT2pprbKhUn+9rc1MVBVAFWWoLs+QWm1wtmjnbUtKk01Mlb1
+xFeknca5opWzsrlBPmLDfEMpJkz+6I7ZlEf++sTPgzsgHD4sKEvDbS7epE28k3bjmTybseAAAH1/AAByd5O6nYjEl3Hap2fwyGLh
+xd+BfbC9bC2+cjoAAD0sJk01MlTxpz7///8/AD//AABHSG5RUnV/fwC+ekjCjWTinETku3UAVVU1MlSYr+C+hFjbkj7y3aL//wAb
+GDkiHkQiHkFISEh/f39/kMHBqJj/qqrz25z36KcAAP8bFzoeHkIjHkNVAABAPmhVVoNbYH+ZmZm/fz+qqqrArs7P0N8UDjEeGjwf
+GkEeHEAAPz8A//8gHD0hGz0kH0Y5OV00MFY1NF4zM2Y6OmE/PGMqVVVISCRNS25PT4BXVXVVVapWXqB/Pz9qaoV/f6p1f8CZZpmq
+VVW/f3+2kW2/v//Gah7MmWbAn4P/AP//f3/pxIT/41//8ZIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9krIYAAABAHRSTlMA//7+
+///+/v/////+//7////+//7M/v7+A/7//v7//v/+/v5DPP/+///////+//8DBP///zwD//7//21F////////t//////+i///////
+AgL+//////////8EE2v/AQQBz9gC/////wMZ/////wG1tcoHA///A///AcQ5OgOz1v8FBAP///9MrMcEAT5TkY630gVpygYHos27
+A/8E2gb/BQMEBwT/Bf8BAv///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAjjiCUQAAKJJJREFUeNrtnYdj20iW5gkQAAkRJA0SpimCFCVRsmTSki1rpJbWSbbb
+7dA9nXzTc52mp3t6emZ29ibv3tzm23B3u5dzzjn8kVfvVQGoAgqJAm036GfZFoNt6efv1Xv18FCvUnkB9uDiQuxJZVnsYnUhdvEV
+wPPZg2Vgd3x8cP1PF6XA68efHa8ukQJbuS3ujyyPAn+0tb11dOuLHrGNjV7B9vkW2Mclxrda2UKp2Jcbl4k15rQVYmY9MLNugq2o
++JdvV8rrxccM4OnlFQ/EvGYqdcFMQrH8AD8LAK4UCxAEaS6VAosFCPorPcDv/KTyy8oWCZk7OwAwJ8LwW816yADgDkTk7cp3ygnw
+Cdls/cUXpyoxxmBeq8vNVAywz3+3pLu6B8S9djYuB8KrZzUl8oSihCOI/7u5sVfSlNAD6Fu9KPNEqYDVeyUEeAD2j2CFn3AAfRnB
+t02/+YCD3MTXpGo1N2Bf8gD/yXJR/NnOTmtPUKB5flsJL4uK2dtr7bR+ViJwf6Pyo09ufvLJzX//3nvvTUYcQGNUmBnBOmm+t/HH
+G/0vboL9iPzjpUn+Wuplun3zchCz97f29nZa5zJWkdjrcWkht6vbKkVKyDbAOw5L/nyAG62i6litDTFSK6ZRPoB7qrcBbjRMzE02
+HhcF8HGvLgaVUgJEBdJyCl3/Sb7hl/LOZ8SFxXyxvADZHgS2I+pG9ZJv9zY3N+/d692jP+/1evgp/fwee4Y87N0TK4DkBfjT1Q2V
+bEHUJVBgY4Uu8j1YuG40zG5+E6qC8J9xqpxqI5I8722YSwHQ9ABWnYZIZD4zNU0zAeDOMgBckQDk1RV+1GjAB/1NVppuQF1LUxBg
+q+wAb4QBqo2IWzYYscyyXAEFegBX/D0JA7hdPgWadOfbI/EDADYyL3xRZ2clQh9gdcP0cxnTaJUVoAmxtzrq2n9uU8EBGM3Wzmfq
+yLKMDsTjP8Yc03ytfAB3PIDkW9u5cTnwWArQxg9K0seZmSuUUvVBy1sIlVIp8HrllgAQHtzgo0K3i6RsmyHLLUcFAe4PqujHpQO4
+WtkWXLiFKSAPsMFzs+184is/wOOQAtGFQwrkeM2jQZMHqJQPYHQN/A0fYFfT5CuenUeHCLCDAOtQt64vD0Bh+Zvbi32AUNiCXIYC
+PCptFOYAAi9kZ/uas+28PlxqgDEKZIkx4xXIz/NdO7MEFcUMALLKIN2JHJF/vDRBpBVWYNfPoaOLH5NkNinGA7xFcqjS5IERgA1h
+wRMNndrOqD8fYKvUAKNrIOrMV1kEl605d4g5xNR8AOvlAhgbRCjAMDkfp6uNh9PhdDptD8fJ/KIKNMsFcDtVgTYLvhxMmwCcttGm
+42R+RHLQVRQFeFR5pzwKlKyBNgsUthbRIXkhC0BFBjC4rLldJoA7UoAagydbCdfHQ2bjLpRKY+ih+QA3sLlmaQDacSmfOyZmOczu
+jCxrpMYT5BWo6MoSKZAh5Pe9+Nu6Q7x36LDdymWnT/zYMWMVKABUeYCr5Q4iXKosZn3rTrvTmTpeQR8etUMKFLveyg2QKvBGnAIl
+HswANuIBKloywJKX9AOAXt4nlgG7KnHhfgBwKgIEessD8Dh5DeQqWYwlxg+Bpw2dIOPBoDNQwt4bAajvwxOvLYcCpSUXt9PutMfY
+dOCizejzY0gJFRk/DmC1t2/o5InRsrhwqPIMzzCAxHNNl5UJUaZj8nRH0eSt095WrowAE11Y3L8hT7ftKRAeBPF5gApUYgEa5QV4
+K8MaSOmhy/oKBHzaTOMAdtRcALfKDlDzE2nGEda5jsbt27jsGgKJAyocm2FH5gEaBkAeVcsLsCrshVkRhvlpB8oHGpSrXTt0rY64
+s6up02m7nwZwX1dLBTC5mMBfQfIUCLmfF3uZb0N9kACEHR4oUO7CVU+BOgO4DHlgUAdcX9e642l72jZDAKnNZjMAiAqELjb+rqUQ
+QF+BpUpjWjFroB9IHLLGjcbjzgAUaLqzmZAj2iSaEBfuEBvBaijc9VUPLqyXUIFJBVVWTiWG9ZcptLx1XS5/Dqo1rmvPAKpmQm1m
+YpixALFTa2lc2C/rY8HAhfgxYwT9CyaYHsKzVIz4ThnAlg/QGCxROYsl0wFAzQPo2vyV4hDAemwULhvAtGICXQK74Jh9lzYr2DZ1
+YVvSdWRrFnnn0MAurCVR4FaaAuHy7x2LmA3xg659M1uLadxysFwDmGLXwJIBPIpNpClAt92fDkcoPjdA5iZ2JnSG02F7OQG2JACJ
+946gesoDnBGC9owGYTEpdF11NiBBu5PmwkdL4sIAcDimAG1WPUhsziLhhGz6ph0vGVwugFWvxddvwKIAuwygZsd2HeEzJMV2Va3T
+9wDCXZqlBshH4QbfI+3XShHgCAtYvMzAf12J/mZkW4dlB1GBRnkB3qJd+g1pMUGjAPvYvuGqNAVUVZdb9zCHdlXBogA5BVqldOER
+nmsgunAAkFmHWdvhxac6jmPR19qcMRcuex7oHToRBahFAfrmBDV+AtAwCMCIpQaRchUTRuyoCZoHNniAHaq9NicwUYFZAL5d8r1w
+6zUOIFOgF2/b/QlYezLpgw2nngJ5gCRvIa9BwyV+0p/2xUR6qQD+huDC0Mtr3cG9HLVxBKADAEeWaMZyAmxFAYo3B5tdGwDaQdrC
+FAhXm4Q3RgG2SgjQ69LnFNgKAQzOwqIPVU6BM4zCCNAV3kpM1tqxFAB3YgFScwUXntE0Ztq2zdA7lwOgl8YkAPQYep8TBaoSgKdm
+CPZyFFRlLnwjAlBo/fMA0osgDGC7rccfK0iY/WZ5E2kZwEY8QM087XRUeiFzhlczPYB1Jb03ZjlcOBNAzZ3hxU1N0ylAZVkBogKr
+mV0YAcJVYkd1WOmAADSCjYccIM0DT0qrwCqXB2ZwYcsxvHSZGCiwkwlgiffCedbAdgeYURYG3iqipirQeAUQIzAF2AbtNakxJaYD
+rC4RwMtxAKH9HgCC9ZmxW+ZSgsj+EikwPgrTu1dP21J7pcAUF/Z4wE6kLS//1V8BZABXogCVAGBfasutwB3RhaMAeSKq1JYW4HYY
+oDSI8ERixmAoOQEelQngYxFgWIEikbg5IpkBdkp0boykpN96LQxQyQRQSU5jJABLek0kokAlE0AlO8BBKRWI55tKACrnteUD+Br0
+ySwIoFVqgEo9WAPNgvDFA9wqBcCPJABvcAC1QgGe8ABvVQ5KocCtMMCdxSkwBPCXL+I7/i78+N73vvfuu+9+9yff/e6778KnFfKB
+P+cBCFMv9kZ1wYXxDPIi6AUH71TDFemtyj+/jnZwcPCXB4Jd54w8Oj5eXb3+Q/LV/vD6D3/4B5U/IF81eeGYfBx89hn7G+DPpCr6
+euVW4aPPf/4FlkaVCEClKH6sIs0BtAbERp8XP8d9K+U8s4PKzeInT7ND7hU6x6ZFXRgAKkUC/E3+mgjafq/47+XmCwFoYhcktUUA
+VCIlfWoLAJiowNXr13+x+smlBQDkBkZ5QYTkgV9HgDdXyXqZeCLXzeo888l2+M929qg9ppPL2MSjsAJXFq/AEzqxqfWYWDCLff4R
+bNUWUWC8/a/tra2tv/8vN4qynvfJe2GArcUB5NdAo98r3P7h3yaQtuUAf+ciNNO/R+efn89w2kddOtAWFTgqFmBMECFhZD+4oS63
+6Yquk191nfXkkE9UHWfHXkwGuFKMmfid+QO8nxNAwYXR1ABBIi7P4P1qnOlJs2P/U9EApaNs/SDyHNZAevd6VsGJpkoxUoAXfyIF
++KccwAYb4ngekw8DflkB6lEjvFRGURcBRtj95L/8zv/4k/8qKvC8/OQA/Yp04S5cNMAkF/4Xv/iTf/efo/s31T49PTVTZv/W8YN7
+KBk4XY+fhL4QgErkmsiiAKrY8jT4OeDa9otlB6x/6s8v+7pT6gsyDmD9pQKohFdAjiD/KbxmhTYlHkA78NriAIZGeQPAS9UbC1eg
+3xmXAlDHbCVdeYIfj1i9GwFioYa2QNqXRYDyS4t1iVfXmdOK7i26MZvpHexE6s8niMyT/gWmSKCyY31uHfzi4IB58VZrh1gAkE6b
+VRdgp5N7vd7mjYZZOMD9waXNzUu90WA08O1Xv2IyPI8RKYcBPqZ9D3Tv++TJk3/wr1+DSeV0AfQlo1YXYWqj4EJM0A8S3ChctFmC
+BnUDOnUmf0jIPblZwTf0/fnnjUUDPIWujoUA1INS9GIBqiqusFjruViB5G9ng80/bwQAlUUp8PICFfi8ADabzVrzRAKQTgBmi/7X
+0IVZJHk+ADcDgHu+Ahu0iILru3FpEaY2Cs5gQgos+uulAOGGWwFgrVYTAGL48JMSU4U/2rPpE/KJtSZ8mHOYsjCDhOPUnMvo3QGy
+pmOHlrYJD06GcQD9nRh6b69RqLEd9gIBYhKXvVqUzZDaJdgBW0FeB/xqm62wC9N8uO4D9OcnN+icbvil6w9G72aGJpYYFgzQLNjw
+bilkxQGs1UQFsiDibxhWBAV2i9EeV2ddqAJJim7yOqO/+YJbyQsQDFkZil/eCgPcCwDiGmU6PsAum0KddZR3rPK+tgr0AfproO4k
+KNA0YL3cwEOt+Pm185ryMlq2yhVnAzjzpwdbxRH4sQSgv4lbwUPU+fiBh4KVB58exacLBSuZ4c4DMprWOAagp0DFHEUCcLkASiqn
+6QrE2/YQWAaArSwA7a8bQJ39Er10lKEAmAFgIwGgMIY63/DzF4lLT9NfjiKcVcuhwB0B4Dnih/Yyuy//eSaAbO871pMB1j2A3SwA
+be64Jqt4fvW37qO9Vc/trGn8VAuOAh4MxoPx2MoCkAFrBQCbCQpsZQXY7k+n7E7Atl24/uqHa2jfrxcdPRS1P/Rtkh5FEOCljABb
+2V3Y5s5D7BTMD9zh+4DvPgFYr9fPGT8QoBIAnAQ3gbYzAkxQYCsEkCiwwbYVEoC2HKBdLMBT9fT02SHas1NVPS12BZwb4ED3tnLN
+hDUQXBgOtdfSMsBOezrFE/3CCjy/+95dO1z7a2984xu7u7vfIjq8Wz9fUBazFwqQejABqKRFEk6BSirAVgAwKWXBVdiFQ+8dlY1C
+KnT98wFe2L1NPs0AUE+QXoggATiZDMeu4zh/5uJGbazncOHMAJMMpid3unSjbIUAFtHu8n4AEBWYQ2wy15UBdLrrxLrr7f6k39EL
+UyDLA1MBwqmnWIKZUYCKWWT6xwO8nQOgXI7R7dukPxneQYDrsJJPsgIcBABP5gVo+5MaO1heXRTAtbW//o18APWYJ3Q5QIcBzKNA
+LoicxLtwNcGFbXZc9pgIcNClpRoRoFYcwPkV6CcussY/DqCmEQXCAcJw7cNJzwMDgLWTxDwwfg20NQvCrsuVuTiAxbT7EZtHgSEV
+6jGNk8ScPgWI4/5szV53hiQqx0YSqQtvZlCgHQtw6nIHsHkAlYIAnh0efvmDX//61ySF2b1w4cK127evPfzy8FBNVZsitEPrQvIs
+1GAMDqALfpwZYNadCAC0pTWYiAJtBAhnThbVcHq2tvb0B+C+1y6AXSMqfPPp2poqrGgRoUk1KHdgAnAYKDAAmMGF/WpMcz4XJotG
+1xpOp//WbYguTACec+MWdBKerd3/kANIbPdN4san9cRSX9bWZygCEoD9EEBi45jWcukamOLCXhQOObENR9FZY6s5tuG6emEAxRa4
+3350+Oj/iACvrh0+OlPVs7Mb1M7O1ER3TuAHZpAdCKQxCBCOV3Y63x5/e2xFWtmkxQQJwEZGBeLoD4vOrvXnlDGA5/Ha+2u8HRJk
+r4sAb1+9cvWR+CbRg4MbYwJRytUHl0AEgOCUsBB2x8SPJ46e0YXlF5VSdiIuhHyLTu+hZ+wiQFgUlaynvMjsMAPAK/yb7iNAnWvU
+9bdsMvGFnd6BNZADqLof2Pb6uA9jEPR5gkgjXI1JAuhIAfpNyayr08iz/oEC/yqztaePSOB4/Y033hAAXr269nTtKZoPULaD02XZ
+izUWj+Ef82kMAlzXCgTIrqlHAwicct/uewr0J7BCVJlCYQPrMhOSpJIf7cwx9+7duw/ffPPNv+LbD14nhjlgAJDY1TcJxTfRHhIj
+f+yMC7u6H0yi+bNfP6XTIpgJCvRcuC+rzaQXE6QAQwHEGpEfcKCua3rzanFgmatZ3iQa1pqMc0E6mQv3/33t6bd2d//fG8RpqRHx
+vfG6rz5KULTbV65cJTp8S/FvB/Qo6rL8T4XTMCedkDnrdjBoiKzotnOHfHc49i93Ih0NIlEFwhijAZJ1IYLMcOzRjI48crmQAhvl
+fh6AhMS3di+8/g3BXr+wu3shZIFHX+EB+oFDVwRF8gBJzPj2esjcsKfiWIkO7IxzFlT3MrkwDo+HBhiTTYoKZnf742zpQjkfQNCd
+z+8NAvCC3AjYAKAarRxISqgMoJYCkCyE63RiXU4FZgBoA0CiQGhwM/3Zg6hA17ZBhMEkW5cWC3MC3H1dsN14gLwCZemfJHkhLpwB
+oA3PdvrtNAU6eQHSMcn4X4MKdOlQ4Bm8gJ9rtstmnNk4TD6nAu8DQPTRwC4kGQdQjxDUpQAn4MLe5F1v+FpEgeQtINZ2znJWqgIt
+WHNVbqC8TRRHpyvDA5jm6E1Lt2F6wBwuTC1edGI8wSByH1w4aELQ/e2vEgswQxfCHcu6A1GxPc5TD0wBOIY8RfPmdxNeoDs2WA9n
+h/pobRcGN+YC+P79w8MfXMhuoM4rZGNy//D++5Leq8htgyoDOM4GEJSIO2OuxnruNRDWtCnGKBYtaPxlwy7ZmGo2N9QFgDnWQEyl
+D9fuHxJR3d4Ny43X366fU18hu7pDuOlKLLzEbH1VBNjPDlC9A7WZQcEA2xrkzy6NvkBrZntD0Ok0dBtmXjKA/TwA6SX0R1dDACUO
+jS/f/vQqbIsPQ7qL817MinMDHMYB5IJIKzvAEQKEmxsg2hJy3gR52x9AiGNa2eLMFFjPo8C1NRIYbtNlcJfDtXvBe26XZdOwqwOA
+pxkKWKpK79zPARDrTXEAq2nFhCSAKp/VzPzBjYwkatCeFyD0IBAuVyg3Xnu7XubiK/PKNz/99PD+4fclKYzMiVW2BgJAOwtAw4oH
+GHtVLhmgSaKSD9D2ptoiNMgBbU+BEF1oEMm3BqKdQRmGqDAu/0MZXiOQH5I33ohUUPWE8mlOBRrZAG7mBNhRxcSai8KYBuKj2VxB
+xKvjrz1MAEghXr3CAKqh6yHRq+fBCpgrCjOAw+EgT29MDgUG06epDCEcszhs+4n0eQHu8tsOz49hMbwiBRjUYaL992wNhBna2QBa
+lpGyBubPA3GVwyvBNlfm9zZvmuqIazBtllHy9QOpz549e0jWwW/thpc/LgG8/dXVqw/feustVXYRRN49jr/AVq5jSzYfkfjhEKn0
+26q4UZG5cC1PEMEbDqGY0BEu03nZs0rH9nhmOIM5AEJd9bfXDtdu78ZtQkj2/BXZftyVXUTSpVtg3xBgpgDs4FaOpGrr8QAl/YHe
+zYZBf6CoQKjR490mNG7ATs61vf2HrTqiqYN2/iACDCUALwgAr0KjlnJ6yl0Kjr96yREEKlkBQjEYiiM5emNaG5cb7G7NGBc2za7Z
+8bsAXZcWEvjxtQLA8RwA4Sb5u2R5u717QbYd8QBCk8JppBk/ZvGbCyAo0MaB78ndWSfxCmQtviEFQkP2GP8NF6tXfh4dVKR9m8OF
+aVPgGqdAL6neZRk1AfhNWZcH60hIun0LKtJt4csj65EVgkePJcI3uLZ8DazK05jWhnfES5wL04XQ7NokvA7Hmgr16ECDFtm50Wsi
+gWW+JhIPMJzC+ABPIwlM2sFN3DWRoLvcEmOv5XT6k2kfq6o5+wNb/imniQDp4Nr2FABCScGXIF4XRjfmviI1twvX63efrj29krAG
+XpUoUM9y86C4xNxx7gBJy+X3HwYAhJ6VdViUzgcw5qqcqTGAsL4GJXzWG6N1+eMBzG7uG4NPT0+frT1au/1/E4IIAHxfZT3nevab
+L8VatLbu9vtTESBciM0FsJYK0JQBHA6nxIVDTR+02yg0ajlvp4dK4L25yxejdyFqeDUaVq/GrdzhmspdU1cy3D1ocyGPLG+a2yfe
+LCqQ/OiAk7vrdpILczuRVooLr8ju3sKr0uOxNeI3dgjQNmMGeOcGeI1dfiMA0QKn3r2GOxEBYGQVlN28Kl6hBYD9tg/QoaM7odWc
+mKpF8235fSJ5AeLXS1yzAa1gfYfbkEAQmSNmyABSnbGdGwIEBfrxOAxQvgCm3wDsiAANZwxRZQSXnRL7A6vyC+tyF16R3fwGbnoH
+OyC4/0/aG3NugGsI8EJwWclTIHvOB7i2dgZ74bj4m+HuQWMaUmCTpBDDkSbmz9kB9jIApN8mWdu6DkmpEKBNLxAzBdYLAkhwXf0U
+wbFuosMrHke/mHCmxLQ/q5n4qWS/EQY4bRMFkvQ2GeAgxoXZecVJQQS/S7gZpOsMyX6bKXA2m6kIsHNegGcCwE8RIL1bUwIQqjGy
++n1GfjoAHHIAVSxgjVMBtuIUKAMoVSAGY8hiRnCrqAoFQJ31SBcDEIpW1wixT+mlI2JPH12hxspZv0UBpm0+km0CaQxLDzF8OGIa
+m6/BUgBYlQPkvlXI9hrYCgYRy1WLA/jw2m1Y7G5/9U20Z3fRnn3zt8iDr77CXPAKYkWAiiJd/TKBbBOAY5ZXwy0PHbhnRN1PByjf
+C6cpUIkMbuyOscY6I1okACdFAaRSu0rXvqcq/pX1G08//HCNXnW6whR4hgD18yiw7wOElj2sksx/u2uvXo8q0Ewa3NgdY1vvTIVG
+hIIAHoYAEp2RHcepcsOLJdQert0naYyqz3F8SQLA9VSACS2+j6UAVxLnDiJAtmiMFqNAAhCis3L3KX3IKTAOYEbTGUDYFjh3AOBY
+ywhQugYSgOwWg0wA0a8gh1FD45PPl8acnZ09e3T46JB8sGZ8Vo9QWV8+fe3R/zy7caZmPTg7CSBrWG3LO43yAgwrcMUHKP9+cbvb
+nhYC0K/Pv0+19mP5q1+ufUjs6Q1FOR8+SGMmQV2rD/V7Lc+ZCZEg8lgSROjYsviKALItUoGw2r0v3sHgbXVV2oL6Y8+xVVVyeE4e
+F4ZEmhLsI0Bbs/MrMBKFFZkLJwE0tekQDu2Ywv3zbaWAszXeJ/GBfPxY/uqP1+5/+OWXLImee/2jAIecEYAfZAYovdXLT2MUDyBW
++BMLUrTpiLMiAPpHXSe/ymsv6IDJBZC//qDO0q53hhToJOaBCNDMduegX0Gdo34af4t+2kopPf0qJ0F+j5Dt5KIwwFpiEMmIYwGH
+y+rxD6R9L3nJBRVW2gkVs/uNUWB1EJdIhwBqLwxgEs743Dk3RZtrUTk/wGgirbyMAON6h+bgp3q9PJjOZnfhqtyF93iAWJFWXh5j
+/Qe6tPlFn8+B81pwfqAcYLiY0DpZOJV53n/O7Hk+a8LRgc2UAxgjAF8mBUr6AJ8bPXrmdiaA9eerwHyy1GNi8PMwjBfpALlrIntk
+Tdx8iVQX08HxnARIr6E3vVN80wHWR9VLl6o9rM0q9ZfId5Vw9NCfmwvXangTb+/Spc1LMZ0JwQBb+gUbMHrrxFiE6fMijN69IN2j
+oVispnVuYytfzU8BLTX2LP3gunCd9ukZUJLZXAjA/UwRWE/u3lVjtyBGLZ81M73rEjtLPx0g9dq6UX3BAJO6r+j2I0aCYYDNKKFm
+2GrST5vcH6UA9WwKXDjAXPE35tpvbAnLiDASYDZzWi6AiI65cAAwvDQY9ANf4l4Nvw9fZSd4CO/azzbuN3QLuiT8xihwMKgVZB4+
+Ej/CAJshgNXe2zgDkC2BCs7kO13ITKXqAIcmp+YtIsBMnS8GKKxdLfwrxi9aPNIoCnCfDVGkYUSp+1NZirZWAFBPrrxIspfk2jN6
+b//xoqZ66QlDqQKAzIkxpV7MWLR4gHTB4+OujF48QVTgZCFj0UaRsWhiOcsDiAeo+bviRQOM1qX1lPsGhZuPolfanifAZs064QHy
+c1DDAFutIr+owX4YoC5Z/uIK0InXeiF/nuwtYt2RAGx6oyGPjraPtv/pJiyXGDfVYDJwkHtwA1PPaaPhSa+3acBoqOiBG8LZOXm2
+v9hi0Nk82dzsdYox8qWOrZFnBlcZhAnXm2C3tsHYeNzq49bjxxhr9oWJwOwz3Xj77bcLSQPf7sF84VGDA6hLrxspeVpPIX5YE6wj
+BZswz8hjeM4SnmjyT0SyP5pzyf7roLjfxFHQ3njcd1bf+SfvbLHliWhQNcXx1GjE7fb3hYm7odQwlCZaXvJnhLNDA4U/ogrkDrli
+NxvxaZ8SaT2Nrd8bJGmzJrgYWc0iUkD8YuOujjCAR++A0SH1MQADZRB+PEEfY5Avyychh9AygC0PIKWkRI75k5xfHL97g/MUyZ6W
+Arxn0fy3Gdq80X1I2la4mQ7wP9YGNU+Bq2zGugfwVxhJwsO9Iazo+wJAK/S7BFywBaHgLI8xDzCQnR+Fg0PY8gQQyGAowM0mo9VE
+HuxXfl/WzK1AvvEaZ9uEAVYqRzCs+Qk2Kw2CxjF137OosDh4Fv+JFdFoSJoAcGcUBBH/wD/FF2H+6qnR9Fx4U7oLrrFCQea6DC6V
+lhX9btq94XD4RzfBflQJ2+/u7bX2ekZshcwjYnj7YUtCkQcarHwxAH1c/qYj9vp5GsBaFGAzWoGZa0vM/9GTPWI/jaCrrK5+tPof
+MCXckJYQvPIBdccgOMS7cOhPSgGGZkTFHx6mz6VAjlczc+kvofYFD3uQZ1786KPVzz6LQPxvtDBjWEVbBoBeOEmY/aZnA2jJffhc
+VRnur0OAP6tI7W8iwKFuLNREgF7g0DkXjhyAmgugkAHSnNDyHrCHlv9KQi4Y/BV8md9CgD+PAfjk4oOLD77AM1ALtEFnIABsRdbA
+wH/lp1+pqYtgDMAOHokrM+nzbe/5Nvs58btHffv8pw8eXHxSibX/XblJd7/MwptC7zf6Uou+FR77b2CvcX/BXi8OYMhiLv5m6P+T
+A7ROcmzi498qUNiqJNsBAizYepnWwEB7So74mwiwV/z3cpMgejEALZZbn4TXQDGNCZ9fnAdgSwTIeki//gBbfmoJFENBJObMq8B9
+M3VQ8nmgFza9mnEpAAa5pRRgPMGM7c+8C3vbCG+c6PMFWKl8fHR0tL1Nfjna2oJfbxHDR7e22AtYBts+2qKfbbGH8GCLN/o8+eT3
+PznZPOltDgwJwGDVi6lBZ+ueFAHWalYHK3afeF+dZ6GHc9jHlRdgvwfReK8TAGTFBDUx/OZpIuIA1ihAlMvfexHfLdnVCXa8em6j
+tZ4oQD2BWyEAt1YLtxfxH1KJBZjELdfdM2GArOC0VVmtfP0tCSB/3TxUW8jV0RtUpOkauDwA5THYCLaBvBmvAMpcOKo0xRhKLQfA
+dikBGtJrIjKAwfTkPjdJ2dCXGWBrsB8FKD96iCiw78/v6bMpPgAwcx64NADlhgr0yk5sSlM/GWCN38qVFeDbRsxlTRnAP4NbAW1m
+Lp7OntmFm6UHuJOuQJc/729GjwvLBhCvYpYR4EhRlX1jP3RZUx6F+xN3/QNxdk8yQP6qHLhzOQEqimro2RQ4AQXavgsDwEk7UYFe
+ZwLtbSkvQDUTwMnE7fon+TnsmIh2RgVCRO4sLUC8AUQEqGYCGAQRgBltvvj6J9Ijsuap4hoYO7yWBJG5AZZagSRJTgZIb0HKD7Am
+NheVFiCxhMuaut+t1pe4MAkimfbCJQZ4Cjs3GcBQV7QiBzhxYutbIRcu5RpIFRgFCD4bbuca0UQ6DDDSdLNsAPUYBar9cOFKDrDP
+v6HfH04kacwJH4XLvgb69wxOhuHS1VAK0LMpfEz67RgF1pYtiKh9vnLlAfwgDLDPAZzCoWdtR54HlhagLlWgB5CdReedqBYBOBRK
+hEAwDmD5XVioB6oIcNhxEYfLDnaOHiqJYcNxrDv4ewfmzjjxF9aXZA1kt+4DwDGcQ9ztegUYVX6ms0d1Fg+wGQDcLrkCRYDrMF/6
+A/rzgw/SrgQLAPUA4AmvwCUDCJNSbDpvMvlETjhyHABOJQo84YNIWQBuCwCDvXBwpK4H0M10+iS0GUZc2MsDrRIC3JID1LkziWHy
+pZYZIEEYp8CeVXoX9i8q6dyx4hMaRDIBxBECAkA9KCacWFw5q+QuHPT+tSft/thOOw1bVCDJpmVRmAC0lgmgl5y4ONxPHJUXJz44
+hH4qJorC7a6E4JK5sK5pWheH+2UD2Id5MMLwAB4g3g9TrkR6O20NJCzWcS6TRfJnJzkAU4BTB0ZzyRW4BC4sAQgKnA4tPV2B6nhI
+NsKgQFtS0i+lAlOjMJym63TGnc4Y97kJo1fH46Y1gL5BR5uJCvQAwpB5a9kA4kJIJLUOowWHMQDxHlo6Ooq8U487M0FVA4DbpSxn
++QAjh7PPNJLd9adO7PpnWFD2ksxO4QE65QWoYkk/RoF4un0GgDDa004EaJUZoJIGEFxYj10D0YU767a2HndduNQK1EUFyg4Vgbka
+A/IxkqR/3vRQy6u7SgHqKNXBMgCMCs2YrWvrNqxznfDmjex++zD7nLxhZiR0JpQbIFw0T1Qg7OlcnFIWzWA6JH2Omx/FuzAAVMcl
+XQNTAcKw2HiAk7Zr8xuQVwDlAPsEoBsF2AcF2q6dDFCHccFlBZjqwrTARbz0TgdqM95Q+TGc+uC4Sbd61QKA8JcsBcC4fa+2DhN4
+IWNmLTPOAObxqt346W+CCwPA0VIDJHZn2AaA9Mwer/4SP73HB9hiChwtrwvT4tYdVCAkJOjCw0gFMMWFlxrgjIDCoeNj76wKugaS
+vbKdT4Fby+nCfkbYGdJ75HD3m3il2FdgS1gDt5ZTgeLOGAGupwwv41y45ADV7ABRgbTXbaxlByi68PESA2QKpPWXVIBNdopvSIHH
+S+vC7sydWR069vTbVtoE5ViAZV0Dx6aWAtCrzUDHEd6tqaYDjASR7dKugR3dydCCQAIx3Gmoae4rgBQgTKrG9raMAL35tXkA8nvh
+o1cA8wNUOYDlWwNVNQ/AzKY74WLCuFXerRz0SBcJ0JFVY8oE8DgURECBE+jiMwrhZ7ADF2UAt0oIUEeAffiuiwFoeQdtlxaguAYi
+wGofbodxCgQYqUi3yroX1ns71IVjm4jmUyDrTGiVGyCcqI1HE0+ag/GgSICDwaD0ChxjFFb3DbL29WDaXcfKdNx9U/6c8PQEptFu
+YPegWmaA9M4atiGudpqDGhtVVZPNr6pFHsdChnF8rZ7in/hbWgV6ia8HkIIBMgExn1uNvsAGXHL4oiD7Ld97y1uNYQoEExRY80AJ
+XBjBjNZv+fGj1AC90VwMYO08A+r4P1zr77WqexxApYQAH4/ZvXF4MAw9x+1StaDpqz2YocfukTCskvZIowuz8QK0W7qwKY5EfMEh
+KFatpCcXjb1DJjzrtYo7rZ+7u8Tij346LpkC+YPx9eIA8gFYVGCJAFatun9AEQW4uRc7OSe/C3PlmbKtgZXKxzjH7o8mw/7Gexg+
+6Hc6GoyLsNGI/AzQWZPexsbwX219cuvW1seVMtkDGOnQw+2bw8JxaKjcPMbO3ApmhNc293b2dv5OqdBVDohdf+DfC1gz1IWYB5D8
+Ow+uH1y/fr1cFD2AzdrzAFgpnz3wbqZcrAKbpQX45OKDBw8+72Dzs2TiIW2m9D7Lbl4fNRwEgDMf/vCn5N+5WSmpbeMwv3YtV6kg
+6/BLzF1a25Xy2kfedKBagfh8gCz5+/3KR6UF6E/GqBVuZTu2Mg3goHiAngJ/bykACpOPa+eeBNws3Wk7sbs6nG73jzcjxop78Al9
+SH6G30Kfx3ext3lPU/tnMEBw++NK+e1idSF2cQnQ4TD3f7MogL+8fnB8vAQQv7MogN+pLIe9AnhO+7tPLi7AHlx88iIA/n9jRUAD
+t135NgAAAABJRU5ErkJggg==
+B64
+
 # ---------- Núcleo mGBA (libretro) ----------
 curl -L -o /tmp/mgba.zip "https://buildbot.libretro.com/nightly/android/latest/arm64-v8a/mgba_libretro_android.so.zip"
 unzip -o /tmp/mgba.zip -d /tmp/mgba
@@ -7371,24 +7530,20 @@ package com.kirbyport
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.LightingColorFilter
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
+import android.graphics.DashPathEffect
+import android.graphics.LightingColorFilter
 import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.RadialGradient
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
-import android.graphics.Shader
 import android.graphics.Typeface
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import kotlin.math.abs
-import kotlin.math.cos
 import kotlin.math.hypot
-import kotlin.math.min
-import kotlin.math.sin
 
 class TouchOverlay(
     context: Context,
@@ -7397,113 +7552,179 @@ class TouchOverlay(
     private val onAction: (String) -> Unit
 ) : View(context) {
 
-    private class Btn(val id: String, val cx: Float, val cy: Float,
-                      val rw: Float, val rh: Float, val round: Boolean)
+    // Cada controle tem posição/tamanho padrão e um ajuste do usuário (ox, oy, sc)
+    private class Btn(val id: String, val dcx: Float, val dcy: Float,
+                      val drw: Float, val drh: Float, val round: Boolean) {
+        var cx = dcx
+        var cy = dcy
+        var rw = drw
+        var rh = drh
+        var ox = 0f   // deslocamento em fração da largura
+        var oy = 0f   // deslocamento em fração da altura
+        var sc = 1f   // escala
+    }
 
-    private val actions = setOf("MODE", "FF", "EXIT", "SAVE", "LOAD")
+    private val actions = setOf("SETTINGS", "FF", "EXIT", "SAVE", "LOAD")
     private val prefs = context.getSharedPreferences("k", 0)
-    private var useStick = prefs.getBoolean("analog", false)
     private var fastOn = false
+
+    private var editMode = false
+    private var selected: Btn? = null
+    private var dragging = false
+    private var lastX = 0f
+    private var lastY = 0f
 
     private val btns = mutableListOf<Btn>()
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val ip = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
-    }
-    private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#8A6BB5"); textAlign = Paint.Align.CENTER; typeface = Typeface.DEFAULT_BOLD
-    }
     private val lp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#8A78B0"); typeface = Typeface.DEFAULT_BOLD
     }
+    private val bp = Paint().apply { isFilterBitmap = false }
+    private val hiPaint = Paint().apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
+        color = Color.argb(150, 255, 70, 140)
+    }
 
     private var u = 1f
-    private var dcx = 0f
-    private var dcy = 0f
-    private var dr = 0f
     private var dx = 0
     private var dy = 0
-    private var tx = 0f
-    private var ty = 0f
     private val down = HashSet<String>()
 
-    private val PURPLE = Color.parseColor("#8A6BB5")
-    private val ICON = Color.parseColor("#7F93B8")
-    private val GOLD = Color.parseColor("#FFC83D")
-    private val GOLD_D = Color.parseColor("#E8A100")
+    // ---------- imagens (res/drawable-nodpi) ----------
+    private fun bmp(id: Int): Bitmap =
+        BitmapFactory.decodeResource(resources, id, BitmapFactory.Options().apply { inScaled = false })
+
+    private val bmDpad by lazy { bmp(R.drawable.dpad) }
+    private val bmA by lazy { bmp(R.drawable.btn_a) }
+    private val bmB by lazy { bmp(R.drawable.btn_b) }
+    private val bmL by lazy { bmp(R.drawable.btn_l) }
+    private val bmR by lazy { bmp(R.drawable.btn_r) }
+    private val bmSel by lazy { bmp(R.drawable.btn_select) }
+    private val bmStart by lazy { bmp(R.drawable.btn_start) }
+    private val bmExit by lazy { bmp(R.drawable.top_exit) }
+    private val bmSave by lazy { bmp(R.drawable.top_save) }
+    private val bmSet by lazy { bmp(R.drawable.top_mode) }
+    private val bmFF by lazy { bmp(R.drawable.top_ff) }
+    private val bmLoad by lazy { bmp(R.drawable.top_load) }
+
+    // ---------- API usada pela tela de jogo ----------
+    fun setEditMode(on: Boolean) {
+        editMode = on
+        if (on) {
+            for (id in down) if (id !in actions) onKey(id, false)
+            down.clear()
+            if (dx != 0 || dy != 0) { dx = 0; dy = 0; onDpad(0, 0) }
+            selected = null
+        } else {
+            saveHud()
+            selected = null
+        }
+        invalidate()
+    }
+
+    /** Muda o tamanho do controle selecionado. Retorna false se nada estiver selecionado. */
+    fun scaleSelected(delta: Float): Boolean {
+        val b = selected ?: return false
+        b.sc = (b.sc + delta).coerceIn(0.5f, 2.2f)
+        applyLayout()
+        saveHud()
+        invalidate()
+        return true
+    }
+
+    fun resetHud() {
+        for (b in btns) { b.ox = 0f; b.oy = 0f; b.sc = 1f }
+        applyLayout()
+        saveHud()
+        invalidate()
+    }
+
+    // ---------- layout / salvamento ----------
+    private fun applyLayout() {
+        for (b in btns) {
+            b.cx = b.dcx + b.ox * width
+            b.cy = b.dcy + b.oy * height
+            b.rw = b.drw * b.sc
+            b.rh = b.drh * b.sc
+        }
+    }
+
+    private fun loadHud() {
+        for (b in btns) {
+            val v = prefs.getString("hud_" + b.id, null)?.split(",") ?: continue
+            try {
+                b.ox = v[0].toFloat(); b.oy = v[1].toFloat(); b.sc = v[2].toFloat()
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    private fun saveHud() {
+        val ed = prefs.edit()
+        for (b in btns) ed.putString("hud_" + b.id, "${b.ox},${b.oy},${b.sc}")
+        ed.apply()
+    }
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
         u = h / 100f
-        dcx = u * 21; dcy = u * 76; dr = u * 17
         btns.clear()
+        btns += Btn("DPAD", u * 21, u * 76, u * 17, u * 17, true)
         btns += Btn("A", w - u * 33f, u * 66f, u * 10, u * 10, true)
         btns += Btn("B", w - u * 15.5f, u * 83f, u * 12.5f, u * 12.5f, true)
         btns += Btn("L", u * 11f, u * 51f, u * 8f, u * 8f, true)
         btns += Btn("R", w - u * 11f, u * 51f, u * 8f, u * 8f, true)
         btns += Btn("SELECT", w / 2f - u * 12.5f, u * 94f, u * 10.5f, u * 3.2f, false)
         btns += Btn("START", w / 2f + u * 12.5f, u * 94f, u * 10.5f, u * 3.2f, false)
-        btns += Btn("MODE", u * 6.9f, u * 6.5f, u * 5f, u * 5f, true)
+        btns += Btn("SETTINGS", u * 6.9f, u * 6.5f, u * 5f, u * 5f, true)
         btns += Btn("FF", u * 17f, u * 6.5f, u * 5f, u * 5f, true)
         btns += Btn("EXIT", u * 26.7f, u * 6.5f, u * 5f, u * 5f, true)
         btns += Btn("SAVE", w - u * 17f, u * 6.5f, u * 5f, u * 5f, true)
         btns += Btn("LOAD", w - u * 7f, u * 6.5f, u * 5f, u * 5f, true)
+        loadHud()
+        applyLayout()
         line.strokeWidth = u * 0.5f
-        ip.strokeWidth = u * 0.7f
         lp.textSize = u * 2.4f
     }
 
-    private fun hit(b: Btn, x: Float, y: Float): Boolean =
-        if (b.round) hypot(x - b.cx, y - b.cy) <= b.rw * 1.25f
-        else abs(x - b.cx) <= b.rw * 1.1f && abs(y - b.cy) <= b.rh * 1.5f
+    private fun get(id: String) = btns.first { it.id == id }
 
+    private fun hit(b: Btn, x: Float, y: Float): Boolean = when {
+        b.id == "DPAD" -> hypot(x - b.cx, y - b.cy) <= b.rw * 1.5f
+        b.round -> hypot(x - b.cx, y - b.cy) <= b.rw * 1.25f
+        else -> abs(x - b.cx) <= b.rw * 1.1f && abs(y - b.cy) <= b.rh * 1.5f
+    }
+
+    // ---------- toque ----------
     override fun onTouchEvent(e: MotionEvent): Boolean {
+        if (editMode) return editTouch(e)
+        if (btns.isEmpty()) return true
+
         val up = e.actionMasked == MotionEvent.ACTION_UP || e.actionMasked == MotionEvent.ACTION_CANCEL
         val now = HashSet<String>()
         var nx = 0
         var ny = 0
-        var stickActive = false
-        var sx = 0f
-        var sy = 0f
+        val dp = get("DPAD")
 
         if (!up) {
             for (i in 0 until e.pointerCount) {
                 if (e.actionMasked == MotionEvent.ACTION_POINTER_UP && i == e.actionIndex) continue
                 val x = e.getX(i)
                 val y = e.getY(i)
-                val ddx = x - dcx
-                val ddy = y - dcy
-                val dist = hypot(ddx, ddy)
-
-                if (useStick) {
-                    if (dist <= dr * 2.2f) {
-                        stickActive = true
-                        val m = min(dist, dr)
-                        val ux = if (dist > 0) ddx / dist else 0f
-                        val uy = if (dist > 0) ddy / dist else 0f
-                        sx = ux * m; sy = uy * m
-                        if (dist > dr * 0.3f) {
-                            if (ux > 0.38f) nx = 1 else if (ux < -0.38f) nx = -1
-                            if (uy > 0.38f) ny = 1 else if (uy < -0.38f) ny = -1
-                        }
-                    }
-                } else if (dist <= dr * 1.6f) {
-                    val dead = dr * 0.28f
+                val ddx = x - dp.cx
+                val ddy = y - dp.cy
+                if (hypot(ddx, ddy) <= dp.rw * 1.5f) {
+                    val dead = dp.rw * 0.28f
                     if (ddx > dead) nx = 1 else if (ddx < -dead) nx = -1
                     if (ddy > dead) ny = 1 else if (ddy < -dead) ny = -1
                 }
-                for (b in btns) if (hit(b, x, y)) now += b.id
+                for (b in btns) if (b.id != "DPAD" && hit(b, x, y)) now += b.id
             }
         }
 
         for (id in now) if (id !in down) {
             performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
             when (id) {
-                "MODE" -> {
-                    useStick = !useStick
-                    prefs.edit().putBoolean("analog", useStick).apply()
-                    nx = 0; ny = 0
-                }
                 "FF" -> { fastOn = !fastOn; onAction("FF") }
                 in actions -> onAction(id)
                 else -> onKey(id, true)
@@ -7512,9 +7733,6 @@ class TouchOverlay(
         for (id in down) if (id !in now && id !in actions) onKey(id, false)
         down.clear()
         down.addAll(now)
-
-        tx = if (stickActive) sx else 0f
-        ty = if (stickActive) sy else 0f
 
         if (nx != dx || ny != dy) {
             if ((nx != 0 || ny != 0) && dx == 0 && dy == 0)
@@ -7526,30 +7744,69 @@ class TouchOverlay(
         return true
     }
 
-    // ---------- desenho ----------
-
-    private fun starPath(cx: Float, cy: Float, r: Float): Path {
-        val p = Path()
-        for (i in 0 until 10) {
-            val a = Math.toRadians((-90 + i * 36).toDouble())
-            val rr = if (i % 2 == 0) r else r * 0.45f
-            val x = cx + (cos(a) * rr).toFloat()
-            val y = cy + (sin(a) * rr).toFloat()
-            if (i == 0) p.moveTo(x, y) else p.lineTo(x, y)
+    private fun editTouch(e: MotionEvent): Boolean {
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                val x = e.x
+                val y = e.y
+                val cand = btns.filter { hit(it, x, y) }
+                val pick = cand.minByOrNull { hypot(x - it.cx, y - it.cy) }
+                if (pick != null) {
+                    selected = pick
+                    dragging = true
+                    lastX = x; lastY = y
+                    performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                } else {
+                    dragging = false
+                }
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val b = selected
+                if (dragging && b != null) {
+                    val cx = (b.cx + (e.x - lastX)).coerceIn(b.rw * 0.4f, width - b.rw * 0.4f)
+                    val cy = (b.cy + (e.y - lastY)).coerceIn(b.rh * 0.4f, height - b.rh * 0.4f)
+                    b.ox = (cx - b.dcx) / width
+                    b.oy = (cy - b.dcy) / height
+                    lastX = e.x; lastY = e.y
+                    applyLayout()
+                }
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (dragging) saveHud()
+                dragging = false
+            }
         }
-        p.close()
-        return p
+        invalidate()
+        return true
     }
 
-    private fun star(c: Canvas, cx: Float, cy: Float, r: Float) {
-        val p = starPath(cx, cy, r)
-        fill.shader = null
-        fill.color = GOLD
-        c.drawPath(p, fill)
-        line.color = GOLD_D
-        line.strokeWidth = u * 0.35f
-        c.drawPath(p, line)
-        line.strokeWidth = u * 0.5f
+    // ---------- desenho ----------
+    private fun img(c: Canvas, bm: Bitmap, cx: Float, cy: Float, w: Float, on: Boolean) {
+        val h = w * bm.height / bm.width
+        val k = if (on) 0.92f else 1f
+        bp.colorFilter = if (on) LightingColorFilter(0xFFDDDDDD.toInt(), 0) else null
+        val dst = RectF(cx - w * k / 2f, cy - h * k / 2f, cx + w * k / 2f, cy + h * k / 2f)
+        c.drawBitmap(bm, null, dst, bp)
+    }
+
+    private fun drawDpad(c: Canvas, b: Btn) {
+        val s = b.rw * 2.3f
+        val dst = RectF(b.cx - s / 2f, b.cy - s / 2f, b.cx + s / 2f, b.cy + s / 2f)
+        val sc = c.saveLayer(dst, null)
+        bp.colorFilter = null
+        c.drawBitmap(bmDpad, null, dst, bp)
+        // destaca o(s) braço(s) apertado(s) sem sair do desenho da cruz
+        val a = 0.31f
+        val z = 0.69f
+        val t = 0.40f
+        val q = 0.60f
+        fun r(l: Float, tp: Float, rt: Float, bt: Float) =
+            c.drawRect(dst.left + s * l, dst.top + s * tp, dst.left + s * rt, dst.top + s * bt, hiPaint)
+        if (dy < 0) r(a, 0f, z, t)
+        if (dy > 0) r(a, q, z, 1f)
+        if (dx < 0) r(0f, a, t, z)
+        if (dx > 0) r(q, a, 1f, z)
+        c.restoreToCount(sc)
     }
 
     private fun label(c: Canvas, lines: List<String>, x: Float, y: Float, align: Paint.Align) {
@@ -7561,159 +7818,64 @@ class TouchOverlay(
         }
     }
 
-    // ----- ícones em pixel art (res/drawable-nodpi) -----
-    private fun bmp(id: Int): Bitmap =
-        BitmapFactory.decodeResource(resources, id, BitmapFactory.Options().apply { inScaled = false })
-
-    private val bmA by lazy { bmp(R.drawable.btn_a) }
-    private val bmB by lazy { bmp(R.drawable.btn_b) }
-    private val bmL by lazy { bmp(R.drawable.btn_l) }
-    private val bmR by lazy { bmp(R.drawable.btn_r) }
-    private val bmSel by lazy { bmp(R.drawable.btn_select) }
-    private val bmStart by lazy { bmp(R.drawable.btn_start) }
-    private val bp = Paint().apply { isFilterBitmap = false }
-
-    private fun img(c: Canvas, bm: Bitmap, cx: Float, cy: Float, w: Float, on: Boolean) {
-        val h = w * bm.height / bm.width
-        val k = if (on) 0.92f else 1f
-        bp.colorFilter = if (on) LightingColorFilter(0xFFDDDDDD.toInt(), 0) else null
-        val dst = RectF(cx - w * k / 2f, cy - h * k / 2f, cx + w * k / 2f, cy + h * k / 2f)
-        c.drawBitmap(bm, null, dst, bp)
-    }
-
-    private fun bubble(c: Canvas, b: Btn, on: Boolean) {
-        img(c, if (b.id == "A") bmA else bmB, b.cx, b.cy, b.rw * 2f, on)
-    }
-
-    private fun drawShoulder(c: Canvas, b: Btn) {
-        img(c, if (b.id == "L") bmL else bmR, b.cx, b.cy, b.rw * 2f, b.id in down)
-    }
-
-    private fun drawSmallPill(c: Canvas, b: Btn, text: String) {
-        img(c, if (b.id == "SELECT") bmSel else bmStart, b.cx, b.cy, b.rw * 2f, b.id in down)
-    }
-
-    private val bmExit by lazy { bmp(R.drawable.top_exit) }
-    private val bmSave by lazy { bmp(R.drawable.top_save) }
-    private val bmMode by lazy { bmp(R.drawable.top_mode) }
-    private val bmFF by lazy { bmp(R.drawable.top_ff) }
-    private val bmLoad by lazy { bmp(R.drawable.top_load) }
-
-    private fun drawTopIcon(c: Canvas, b: Btn) {
+    private fun drawBtn(c: Canvas, b: Btn) {
         val on = b.id in down
-        val active = (b.id == "FF" && fastOn) || (b.id == "MODE" && useStick)
-        if (active || on) {
-            fill.shader = null
-            fill.color = if (active) Color.argb(170, 255, 92, 154) else Color.argb(120, 255, 255, 255)
-            c.drawCircle(b.cx, b.cy, b.rw * 1.1f, fill)
-        }
-        val bm = when (b.id) {
-            "MODE" -> bmMode
-            "FF" -> bmFF
-            "EXIT" -> bmExit
-            "SAVE" -> bmSave
-            else -> bmLoad
-        }
-        val w = if (b.id == "FF") b.rw * 2.6f else b.rw * 2f
-        img(c, bm, b.cx, b.cy, w, on)
-    }
-
-    private fun drawDpad(c: Canvas) {
-        fill.shader = null
-        fill.color = Color.argb(120, 255, 255, 255)
-        c.drawCircle(dcx, dcy, dr * 1.12f, fill)
-        line.color = Color.argb(200, 255, 255, 255)
-        c.drawCircle(dcx, dcy, dr * 1.12f, line)
-
-        val t = dr * 0.36f
-        val l = dr * 0.98f
-        val cross = Path().apply { addRoundRect(RectF(dcx - l, dcy - t, dcx + l, dcy + t), t * 0.7f, t * 0.7f, Path.Direction.CW) }
-        val v = Path().apply { addRoundRect(RectF(dcx - t, dcy - l, dcx + t, dcy + l), t * 0.7f, t * 0.7f, Path.Direction.CW) }
-        cross.op(v, Path.Op.UNION)
-        fill.shader = LinearGradient(dcx - l, dcy - l, dcx + l, dcy + l,
-            Color.parseColor("#BFDDFF"), Color.parseColor("#FFC9E1"), Shader.TileMode.CLAMP)
-        c.drawPath(cross, fill)
-        fill.shader = null
-        line.color = Color.WHITE
-        line.strokeWidth = u * 0.6f
-        c.drawPath(cross, line)
-        line.strokeWidth = u * 0.5f
-
-        fun arrow(ax: Float, ay: Float, ddx: Float, ddy: Float, active: Boolean) {
-            if (active) {
-                fill.color = Color.argb(150, 255, 92, 154)
-                c.drawCircle(ax, ay, t * 0.95f, fill)
+        when (b.id) {
+            "DPAD" -> drawDpad(c, b)
+            "A" -> img(c, bmA, b.cx, b.cy, b.rw * 2f, on)
+            "B" -> img(c, bmB, b.cx, b.cy, b.rw * 2f, on)
+            "L" -> img(c, bmL, b.cx, b.cy, b.rw * 2f, on)
+            "R" -> img(c, bmR, b.cx, b.cy, b.rw * 2f, on)
+            "SELECT" -> img(c, bmSel, b.cx, b.cy, b.rw * 2f, on)
+            "START" -> img(c, bmStart, b.cx, b.cy, b.rw * 2f, on)
+            else -> {
+                val active = b.id == "FF" && fastOn
+                if (active || on) {
+                    fill.color = if (active) Color.argb(170, 255, 92, 154) else Color.argb(120, 255, 255, 255)
+                    c.drawCircle(b.cx, b.cy, b.rw * 1.1f, fill)
+                }
+                val bm = when (b.id) {
+                    "SETTINGS" -> bmSet
+                    "FF" -> bmFF
+                    "EXIT" -> bmExit
+                    "SAVE" -> bmSave
+                    else -> bmLoad
+                }
+                img(c, bm, b.cx, b.cy, if (b.id == "FF") b.rw * 2.6f else b.rw * 2f, on)
             }
-            fill.color = if (active) Color.WHITE else Color.argb(235, 255, 255, 255)
-            val p = Path()
-            val s = t * 0.5f
-            if (ddx != 0f) {
-                p.moveTo(ax + ddx * s, ay); p.lineTo(ax - ddx * s, ay - s); p.lineTo(ax - ddx * s, ay + s)
-            } else {
-                p.moveTo(ax, ay + ddy * s); p.lineTo(ax - s, ay - ddy * s); p.lineTo(ax + s, ay - ddy * s)
-            }
-            p.close()
-            c.drawPath(p, fill)
         }
-        val o = l * 0.68f
-        arrow(dcx - o, dcy, -1f, 0f, dx < 0)
-        arrow(dcx + o, dcy, 1f, 0f, dx > 0)
-        arrow(dcx, dcy - o, 0f, -1f, dy < 0)
-        arrow(dcx, dcy + o, 0f, 1f, dy > 0)
-        star(c, dcx, dcy, t * 0.95f)
-    }
-
-    private fun drawStick(c: Canvas) {
-        fill.shader = RadialGradient(dcx, dcy, dr * 1.3f,
-            Color.argb(150, 255, 255, 255), Color.argb(90, 190, 220, 255), Shader.TileMode.CLAMP)
-        c.drawCircle(dcx, dcy, dr * 1.12f, fill)
-        fill.shader = null
-        line.color = Color.argb(220, 255, 255, 255)
-        c.drawCircle(dcx, dcy, dr * 1.12f, line)
-        line.color = Color.argb(120, 200, 190, 235)
-        c.drawCircle(dcx, dcy, dr * 0.65f, line)
-
-        val px = dcx + tx * 0.95f
-        val py = dcy + ty * 0.95f
-        val r = dr * 0.5f
-        val active = dx != 0 || dy != 0
-        fill.color = Color.argb(60, 150, 100, 170)
-        c.drawCircle(px, py + u, r, fill)
-        val c1 = if (active) Color.parseColor("#FFB6D3") else Color.parseColor("#FFF0F6")
-        val c2 = if (active) Color.parseColor("#FF6FA6") else Color.parseColor("#FF9EC4")
-        fill.shader = RadialGradient(px - r * 0.3f, py - r * 0.35f, r * 1.5f, c1, c2, Shader.TileMode.CLAMP)
-        c.drawCircle(px, py, r, fill)
-        fill.shader = null
-        line.color = Color.WHITE
-        line.strokeWidth = u * 0.6f
-        c.drawCircle(px, py, r, line)
-        line.strokeWidth = u * 0.5f
-        star(c, px, py, r * 0.5f)
     }
 
     override fun onDraw(c: Canvas) {
-        if (useStick) drawStick(c) else drawDpad(c)
-        for (b in btns) {
-            when (b.id) {
-                "A", "B" -> bubble(c, b, b.id in down)
-                "L", "R" -> drawShoulder(c, b)
-                "SELECT" -> drawSmallPill(c, b, "SELECT")
-                "START" -> drawSmallPill(c, b, "START")
-                else -> drawTopIcon(c, b)
-            }
-        }
-        val l = btns.first { it.id == "L" }
-        val r = btns.first { it.id == "R" }
-        val a = btns.first { it.id == "A" }
-        val bb = btns.first { it.id == "B" }
-        val st = btns.first { it.id == "START" }
+        if (btns.isEmpty()) return
+        for (b in btns) drawBtn(c, b)
+
+        val l = get("L"); val r = get("R"); val a = get("A"); val bb = get("B"); val st = get("START")
         label(c, listOf("HUB DO ESPELHO", "/ VOLTAR"), l.cx + l.rw + u * 1.4f, l.cy, Paint.Align.LEFT)
         label(c, listOf("CHAMAR /"), r.cx - r.rw - u * 1.4f, r.cy, Paint.Align.RIGHT)
         label(c, listOf("A (PULAR /", "FLUTUAR)"), a.cx + a.rw + u * 1.4f, a.cy, Paint.Align.LEFT)
         label(c, listOf("B (ATAQUE /", "INALAR)"), bb.cx - bb.rw - u * 1.4f, bb.cy + u * 1.5f, Paint.Align.RIGHT)
         label(c, listOf("START", "(PAUSAR / MENU)"), st.cx + st.rw + u * 1.6f, st.cy, Paint.Align.LEFT)
-        val mode = btns.first { it.id == "MODE" }
-        label(c, listOf(if (useStick) "ANALÓGICO" else "D-PAD"), mode.cx, mode.cy + mode.rw + u * 2.2f, Paint.Align.CENTER)
+
+        // modo de edição: contorno tracejado no controle selecionado
+        if (editMode) {
+            val on = selected
+            for (b in btns) {
+                val sel = b === on
+                line.color = if (sel) Color.parseColor("#FF3D7F") else Color.argb(150, 255, 255, 255)
+                line.strokeWidth = if (sel) u * 0.7f else u * 0.35f
+                line.pathEffect = DashPathEffect(floatArrayOf(u * 2f, u * 1.5f), 0f)
+                if (b.round) {
+                    val rr = if (b.id == "DPAD") b.rw * 1.2f else b.rw * 1.15f
+                    c.drawCircle(b.cx, b.cy, rr, line)
+                } else {
+                    c.drawRoundRect(RectF(b.cx - b.rw * 1.1f, b.cy - b.rh * 1.4f, b.cx + b.rw * 1.1f, b.cy + b.rh * 1.4f),
+                        u * 1.5f, u * 1.5f, line)
+                }
+                line.pathEffect = null
+            }
+            line.strokeWidth = u * 0.5f
+        }
     }
 }
 EOF
@@ -7751,6 +7913,11 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import android.graphics.Typeface
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
+import kotlin.math.min
 import java.io.File
 
 // Fundo pastel animado: degradê, nuvens passando e estrelinhas brilhando
@@ -7843,7 +8010,15 @@ class GameActivity : AppCompatActivity() {
     private lateinit var retroView: GLRetroView
     private lateinit var sramFile: File
     private lateinit var stateFile: File
+    private lateinit var root: FrameLayout
+    private lateinit var frame: FrameLayout
+    private lateinit var overlay: TouchOverlay
+    private lateinit var gameBg: GameBg
+    private lateinit var editBar: LinearLayout
+    private var settingsPanel: View? = null
+    private var editing = false
     private var fast = false
+    private val prefs by lazy { getSharedPreferences("k", 0) }
     private val handler = Handler(Looper.getMainLooper())
     private val autoSave = object : Runnable {
         override fun run() {
@@ -7851,6 +8026,8 @@ class GameActivity : AppCompatActivity() {
             handler.postDelayed(this, 30000)
         }
     }
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     // Mapeamento direto: botão A da tela = A do jogo, B = B
     private fun keyFor(id: String): Int = when (id) {
@@ -7865,6 +8042,27 @@ class GameActivity : AppCompatActivity() {
     private fun toast(m: String) = runOnUiThread {
         Toast.makeText(this, m, Toast.LENGTH_SHORT).show()
     }
+
+    private fun rounded(color: Int, radiusDp: Int, strokeColor: Int = 0, strokeDp: Int = 0) =
+        GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dp(radiusDp).toFloat()
+            if (strokeDp > 0) setStroke(dp(strokeDp), strokeColor)
+        }
+
+    private fun pillButton(text: String, bg: Int, fg: Int, textSp: Float = 15f): Button =
+        Button(this).apply {
+            this.text = text
+            textSize = textSp
+            isAllCaps = false
+            setTextColor(fg)
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            background = rounded(bg, 24)
+            stateListAnimator = null
+            minHeight = 0
+            minimumHeight = 0
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -7890,7 +8088,7 @@ class GameActivity : AppCompatActivity() {
         retroView = GLRetroView(this, data)
         lifecycle.addObserver(retroView)
 
-        val overlay = TouchOverlay(
+        overlay = TouchOverlay(
             this,
             onKey = { id, pressed ->
                 retroView.sendKeyEvent(
@@ -7910,39 +8108,183 @@ class GameActivity : AppCompatActivity() {
                     "EXIT" -> finish()
                     "SAVE" -> saveState()
                     "LOAD" -> loadState()
+                    "SETTINGS" -> showSettings()
                 }
             }
         )
 
-        // fundo pastel + moldura branca para a tela do jogo
-        val root = FrameLayout(this)
-        root.addView(GameBg(this), FrameLayout.LayoutParams(-1, -1))
+        root = FrameLayout(this)
+        gameBg = GameBg(this)
+        root.addView(gameBg, FrameLayout.LayoutParams(-1, -1))
 
-        val frame = FrameLayout(this)
-        frame.background = GradientDrawable().apply {
-            setColor(0xFFFFFFFF.toInt())
-            cornerRadius = 24f
-        }
+        frame = FrameLayout(this)
         frame.addView(retroView, FrameLayout.LayoutParams(-1, -1))
         root.addView(frame, FrameLayout.LayoutParams(10, 10))
         root.addView(overlay, FrameLayout.LayoutParams(-1, -1))
+        buildEditBar()
         setContentView(root)
 
         root.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
             override fun onGlobalLayout() {
                 if (root.height <= 0) return
                 root.viewTreeObserver.removeOnGlobalLayoutListener(this)
-                val u = root.height / 100f
-                val pad = (u * 0.7f).toInt()
-                val gh = (u * 88f).toInt()
-                val gw = (gh * 1.5f).toInt()
-                val lp = FrameLayout.LayoutParams(gw + pad * 2, gh + pad * 2)
-                lp.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-                lp.topMargin = (u * 6f).toInt()
-                frame.layoutParams = lp
-                frame.setPadding(pad, pad, pad, pad)
+                applyFrame()
             }
         })
+    }
+
+    // ---------- modo de tela: "como está" (moldura) ou tela cheia ----------
+    private fun applyFrame() {
+        if (root.height <= 0) return
+        val full = prefs.getBoolean("tela_cheia", false)
+        if (full) {
+            frame.layoutParams = FrameLayout.LayoutParams(-1, -1)
+            frame.setPadding(0, 0, 0, 0)
+            frame.background = null
+            gameBg.visibility = View.GONE
+            root.setBackgroundColor(Color.BLACK)
+        } else {
+            val u = root.height / 100f
+            val pad = (u * 0.7f).toInt()
+            val gh = (u * 88f).toInt()
+            val gw = (gh * 1.5f).toInt()
+            val lp = FrameLayout.LayoutParams(gw + pad * 2, gh + pad * 2)
+            lp.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            lp.topMargin = (u * 6f).toInt()
+            frame.layoutParams = lp
+            frame.setPadding(pad, pad, pad, pad)
+            frame.background = GradientDrawable().apply {
+                setColor(0xFFFFFFFF.toInt())
+                cornerRadius = 24f
+            }
+            gameBg.visibility = View.VISIBLE
+            root.background = null
+        }
+        frame.requestLayout()
+    }
+
+    // ---------- configurações ----------
+    private fun showSettings() {
+        if (settingsPanel != null || editing) return
+        val dim = FrameLayout(this).apply {
+            setBackgroundColor(Color.argb(160, 15, 8, 40))
+            isClickable = true
+        }
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            background = rounded(Color.parseColor("#FFF7FB"), 26, Color.parseColor("#F3C6DC"), 2)
+            setPadding(dp(22), dp(16), dp(22), dp(18))
+        }
+        val purple = Color.parseColor("#7B4FC0")
+        val pink = Color.parseColor("#FF5C9A")
+        val lilac = Color.parseColor("#EADFFB")
+
+        card.addView(TextView(this).apply {
+            text = "★  Configurações  ★"
+            textSize = 20f
+            setTextColor(purple)
+            gravity = Gravity.CENTER
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        })
+        card.addView(TextView(this).apply {
+            text = "Tela do jogo"
+            textSize = 13f
+            setTextColor(Color.parseColor("#8A78B0"))
+            setPadding(0, dp(12), 0, dp(6))
+        })
+
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val bNormal = pillButton("Como está", lilac, purple)
+        val bFull = pillButton("Tela cheia", lilac, purple)
+        fun paint() {
+            val full = prefs.getBoolean("tela_cheia", false)
+            bNormal.background = rounded(if (full) lilac else pink, 24)
+            bNormal.setTextColor(if (full) purple else Color.WHITE)
+            bFull.background = rounded(if (full) pink else lilac, 24)
+            bFull.setTextColor(if (full) Color.WHITE else purple)
+        }
+        bNormal.setOnClickListener { prefs.edit().putBoolean("tela_cheia", false).apply(); applyFrame(); paint() }
+        bFull.setOnClickListener { prefs.edit().putBoolean("tela_cheia", true).apply(); applyFrame(); paint() }
+        paint()
+        val rp = LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(4), 0, dp(4), 0) }
+        row.addView(bNormal, rp)
+        row.addView(bFull, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(4), 0, dp(4), 0) })
+        card.addView(row, LinearLayout.LayoutParams(-1, -2))
+
+        val bHud = pillButton("Editar HUD (mover e redimensionar)", purple, Color.WHITE)
+        bHud.setOnClickListener { closeSettings(); startEdit() }
+        card.addView(bHud, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+
+        val bClose = pillButton("Fechar", lilac, purple)
+        bClose.setOnClickListener { closeSettings() }
+        card.addView(bClose, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+
+        val w = min(root.width * 0.6f, dp(400).toFloat()).toInt()
+        dim.addView(card, FrameLayout.LayoutParams(w, -2, Gravity.CENTER))
+        root.addView(dim, FrameLayout.LayoutParams(-1, -1))
+        settingsPanel = dim
+    }
+
+    private fun closeSettings() {
+        settingsPanel?.let { root.removeView(it) }
+        settingsPanel = null
+    }
+
+    // ---------- edição do HUD ----------
+    private fun buildEditBar() {
+        editBar = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            background = rounded(Color.argb(225, 40, 25, 80), 18)
+            setPadding(dp(14), dp(8), dp(14), dp(10))
+            visibility = View.GONE
+        }
+        editBar.addView(TextView(this).apply {
+            text = "Toque num controle e arraste. Use − e + para o tamanho."
+            textSize = 12f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            setPadding(0, 0, 0, dp(6))
+        })
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        fun add(label: String, bg: Int, fg: Int, click: () -> Unit) {
+            val b = pillButton(label, bg, fg, 14f)
+            b.setOnClickListener { click() }
+            row.addView(b, LinearLayout.LayoutParams(-2, -2).apply { setMargins(dp(4), 0, dp(4), 0) })
+        }
+        val lilac = Color.parseColor("#EADFFB")
+        val purple = Color.parseColor("#7B4FC0")
+        add("−", lilac, purple) { if (!overlay.scaleSelected(-0.1f)) toast("Toque num controle primeiro") }
+        add("+", lilac, purple) { if (!overlay.scaleSelected(0.1f)) toast("Toque num controle primeiro") }
+        add("Restaurar", lilac, purple) { overlay.resetHud(); toast("HUD restaurado") }
+        add("Concluir", Color.parseColor("#FF5C9A"), Color.WHITE) { endEdit() }
+        editBar.addView(row)
+        root.addView(editBar, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
+            topMargin = dp(6)
+        })
+    }
+
+    private fun startEdit() {
+        editing = true
+        overlay.setEditMode(true)
+        editBar.visibility = View.VISIBLE
+        editBar.bringToFront()
+    }
+
+    private fun endEdit() {
+        editing = false
+        overlay.setEditMode(false)
+        editBar.visibility = View.GONE
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onBackPressed() {
+        when {
+            settingsPanel != null -> closeSettings()
+            editing -> endEdit()
+            else -> super.onBackPressed()
+        }
     }
 
     override fun onResume() {
