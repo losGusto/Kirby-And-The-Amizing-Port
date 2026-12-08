@@ -7722,6 +7722,16 @@ EOF
 cat > $K/GameActivity.kt <<'EOF'
 package com.kirbyport
 
+import android.animation.ValueAnimator
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RadialGradient
+import android.graphics.Shader
+import android.view.animation.LinearInterpolator
+import kotlin.math.sin
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.Handler
@@ -7742,6 +7752,91 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import java.io.File
+
+// Fundo pastel animado: degradê, nuvens passando e estrelinhas brilhando
+class GameBg(ctx: Context) : View(ctx) {
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val rnd = java.util.Random(11)
+    private val nc = 7
+    private val cx0 = FloatArray(nc) { rnd.nextFloat() }
+    private val cy0 = FloatArray(nc) { 0.06f + rnd.nextFloat() * 0.88f }
+    private val csz = FloatArray(nc) { 0.07f + rnd.nextFloat() * 0.07f }
+    private val cspd = FloatArray(nc) { 1f + rnd.nextFloat() * 2f }
+    private val ns = 46
+    private val sx = FloatArray(ns) { rnd.nextFloat() }
+    private val sy = FloatArray(ns) { rnd.nextFloat() }
+    private val sr = FloatArray(ns) { 0.7f + rnd.nextFloat() * 1.6f }
+    private val sph = FloatArray(ns) { rnd.nextFloat() * 6.28f }
+    private val sgold = BooleanArray(ns) { rnd.nextInt(3) == 0 }
+    private var t = 0f
+    private var bg: Shader? = null
+    private var glow: Shader? = null
+    private val anim = ValueAnimator.ofFloat(0f, 1f).apply {
+        duration = 90000
+        repeatCount = ValueAnimator.INFINITE
+        interpolator = LinearInterpolator()
+        addUpdateListener { t = it.animatedValue as Float; invalidate() }
+    }
+
+    override fun onAttachedToWindow() { super.onAttachedToWindow(); anim.start() }
+    override fun onDetachedFromWindow() { anim.cancel(); super.onDetachedFromWindow() }
+
+    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
+        bg = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(),
+            intArrayOf(Color.parseColor("#9FD3FF"), Color.parseColor("#D9C8FF"), Color.parseColor("#FFC4E1")),
+            floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
+        glow = RadialGradient(w / 2f, h * 0.5f, h * 0.95f,
+            intArrayOf(Color.argb(0, 255, 255, 255), Color.argb(0, 255, 255, 255), Color.argb(70, 120, 70, 170)),
+            floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
+    }
+
+    private fun cloud(c: Canvas, x: Float, y: Float, r: Float) {
+        c.drawCircle(x, y, r, p)
+        c.drawCircle(x + r * 1.1f, y - r * 0.45f, r * 1.15f, p)
+        c.drawCircle(x + r * 2.4f, y, r * 0.95f, p)
+        c.drawCircle(x + r * 3.3f, y + r * 0.15f, r * 0.7f, p)
+        c.drawRoundRect(x - r * 0.9f, y, x + r * 3.9f, y + r * 0.95f, r * 0.5f, r * 0.5f, p)
+    }
+
+    override fun onDraw(c: Canvas) {
+        val w = width.toFloat()
+        val h = height.toFloat()
+        p.shader = bg
+        p.color = Color.WHITE
+        c.drawRect(0f, 0f, w, h, p)
+        p.shader = null
+
+        // nuvens
+        p.color = Color.argb(150, 255, 255, 255)
+        for (i in 0 until nc) {
+            val r = csz[i] * h
+            val span = w + r * 8f
+            val x = ((cx0[i] * span + t * cspd[i] * span * 6f) % span) - r * 4f
+            cloud(c, x, cy0[i] * h, r)
+        }
+
+        // estrelinhas
+        val d = resources.displayMetrics.density
+        for (i in 0 until ns) {
+            val tw = sin(t * 6.2831855f * 45f + sph[i]) * 0.5f + 0.5f
+            val a = (90 + tw * 165).toInt()
+            p.color = if (sgold[i]) Color.argb(a, 255, 214, 90) else Color.argb(a, 255, 255, 255)
+            val x = sx[i] * w
+            val y = sy[i] * h
+            val r = sr[i] * d
+            c.drawCircle(x, y, r, p)
+            p.strokeWidth = d * 0.9f
+            val l = r * (1.6f + 2.2f * tw)
+            c.drawLine(x - l, y, x + l, y, p)
+            c.drawLine(x, y - l, x, y + l, p)
+        }
+
+        // brilho suave nas bordas
+        p.shader = glow
+        c.drawRect(0f, 0f, w, h, p)
+        p.shader = null
+    }
+}
 
 class GameActivity : AppCompatActivity() {
 
@@ -7821,10 +7916,7 @@ class GameActivity : AppCompatActivity() {
 
         // fundo pastel + moldura branca para a tela do jogo
         val root = FrameLayout(this)
-        root.background = GradientDrawable(
-            GradientDrawable.Orientation.TL_BR,
-            intArrayOf(0xFFD6ECFF.toInt(), 0xFFFFE3F0.toInt())
-        )
+        root.addView(GameBg(this), FrameLayout.LayoutParams(-1, -1))
 
         val frame = FrameLayout(this)
         frame.background = GradientDrawable().apply {
@@ -7841,12 +7933,12 @@ class GameActivity : AppCompatActivity() {
                 if (root.height <= 0) return
                 root.viewTreeObserver.removeOnGlobalLayoutListener(this)
                 val u = root.height / 100f
-                val pad = (u * 0.9f).toInt()
-                val gh = (u * 83f).toInt()
+                val pad = (u * 0.7f).toInt()
+                val gh = (u * 88f).toInt()
                 val gw = (gh * 1.5f).toInt()
                 val lp = FrameLayout.LayoutParams(gw + pad * 2, gh + pad * 2)
                 lp.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-                lp.topMargin = (u * 8.5f).toInt()
+                lp.topMargin = (u * 6f).toInt()
                 frame.layoutParams = lp
                 frame.setPadding(pad, pad, pad, pad)
             }
