@@ -4370,10 +4370,10 @@ class GameActivity : AppCompatActivity() {
         }
     }
 
-    // O LibretroDroid usa o layout "físico" (BUTTON_A = sul = B do GBA)
+    // Mapeamento direto: botão A da tela = A do jogo, B = B
     private fun keyFor(id: String): Int = when (id) {
-        "A" -> KeyEvent.KEYCODE_BUTTON_B
-        "B" -> KeyEvent.KEYCODE_BUTTON_A
+        "A" -> KeyEvent.KEYCODE_BUTTON_A
+        "B" -> KeyEvent.KEYCODE_BUTTON_B
         "L" -> KeyEvent.KEYCODE_BUTTON_L1
         "R" -> KeyEvent.KEYCODE_BUTTON_R1
         "START" -> KeyEvent.KEYCODE_BUTTON_START
