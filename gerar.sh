@@ -7695,6 +7695,10 @@ class TouchOverlay(
         else -> abs(x - b.cx) <= b.rw * 1.1f && abs(y - b.cy) <= b.rh * 1.5f
     }
 
+    private fun tap() {
+        if (prefs.getBoolean("vibrar", true)) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+    }
+
     // ---------- toque ----------
     override fun onTouchEvent(e: MotionEvent): Boolean {
         if (editMode) return editTouch(e)
@@ -7723,7 +7727,7 @@ class TouchOverlay(
         }
 
         for (id in now) if (id !in down) {
-            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+            tap()
             when (id) {
                 "FF" -> { fastOn = !fastOn; onAction("FF") }
                 in actions -> onAction(id)
@@ -7736,7 +7740,7 @@ class TouchOverlay(
 
         if (nx != dx || ny != dy) {
             if ((nx != 0 || ny != 0) && dx == 0 && dy == 0)
-                performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                tap()
             dx = nx; dy = ny
             onDpad(dx, dy)
         }
@@ -7755,7 +7759,7 @@ class TouchOverlay(
                     selected = pick
                     dragging = true
                     lastX = x; lastY = y
-                    performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                    tap()
                 } else {
                     dragging = false
                 }
@@ -7918,6 +7922,12 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import kotlin.math.min
+import android.os.Build
+import android.content.res.ColorStateList
+import android.view.ViewGroup
+import android.widget.ScrollView
+import android.widget.SeekBar
+import androidx.activity.result.contract.ActivityResultContracts
 import java.io.File
 
 // Fundo pastel animado: degradê, nuvens passando e estrelinhas brilhando
@@ -8009,7 +8019,6 @@ class GameActivity : AppCompatActivity() {
 
     private lateinit var retroView: GLRetroView
     private lateinit var sramFile: File
-    private lateinit var stateFile: File
     private lateinit var root: FrameLayout
     private lateinit var frame: FrameLayout
     private lateinit var overlay: TouchOverlay
@@ -8018,12 +8027,44 @@ class GameActivity : AppCompatActivity() {
     private var settingsPanel: View? = null
     private var editing = false
     private var fast = false
+    private var blockSramSave = false
     private val prefs by lazy { getSharedPreferences("k", 0) }
     private val handler = Handler(Looper.getMainLooper())
     private val autoSave = object : Runnable {
         override fun run() {
             saveSram()
             handler.postDelayed(this, 30000)
+        }
+    }
+
+    // ---------- backup do save (.sav) ----------
+    private val exportLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument()) { uri ->
+        if (uri != null) {
+            try {
+                contentResolver.openOutputStream(uri)?.use { out ->
+                    sramFile.inputStream().use { it.copyTo(out) }
+                }
+                toast("Save exportado!")
+            } catch (e: Exception) {
+                toast("Erro ao exportar: " + e.message)
+            }
+        }
+    }
+    private val importLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            try {
+                val bytes = contentResolver.openInputStream(uri)!!.use { it.readBytes() }
+                if (bytes.isEmpty() || bytes.size > 1024 * 1024) {
+                    toast("Arquivo de save inválido")
+                } else {
+                    blockSramSave = true   // impede o jogo atual de sobrescrever o save importado
+                    sramFile.writeBytes(bytes)
+                    Toast.makeText(this, "Save importado! Abra o jogo de novo.", Toast.LENGTH_LONG).show()
+                    finish()
+                }
+            } catch (e: Exception) {
+                toast("Erro ao importar: " + e.message)
+            }
         }
     }
 
@@ -8043,6 +8084,11 @@ class GameActivity : AppCompatActivity() {
         Toast.makeText(this, m, Toast.LENGTH_SHORT).show()
     }
 
+    private fun slot() = prefs.getInt("slot", 1)
+
+    private fun stateFile(): File =
+        File(filesDir, if (slot() == 1) "kirby.state" else "kirby_state_${slot()}.state")
+
     private fun rounded(color: Int, radiusDp: Int, strokeColor: Int = 0, strokeDp: Int = 0) =
         GradientDrawable().apply {
             setColor(color)
@@ -8061,12 +8107,21 @@ class GameActivity : AppCompatActivity() {
             stateListAnimator = null
             minHeight = 0
             minimumHeight = 0
-            setPadding(dp(16), dp(8), dp(16), dp(8))
+            minWidth = 0
+            minimumWidth = 0
+            setPadding(dp(14), dp(8), dp(14), dp(8))
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
+        // usa a área do notch (recorte da câmera) para a tela cheia ficar cheia de verdade
+        if (Build.VERSION.SDK_INT >= 28) {
+            val lp = window.attributes
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            window.attributes = lp
+        }
 
         val rom = File(filesDir, "rom.gba")
         if (!rom.exists()) {
@@ -8075,7 +8130,6 @@ class GameActivity : AppCompatActivity() {
             return
         }
         sramFile = File(filesDir, "kirby.srm")
-        stateFile = File(filesDir, "kirby.state")
 
         val data = GLRetroViewData(this).apply {
             coreFilePath = applicationInfo.nativeLibraryDir + "/libmgba_libretro_android.so"
@@ -8112,6 +8166,7 @@ class GameActivity : AppCompatActivity() {
                 }
             }
         )
+        overlay.alpha = prefs.getInt("opacidade", 100) / 100f
 
         root = FrameLayout(this)
         gameBg = GameBg(this)
@@ -8166,6 +8221,11 @@ class GameActivity : AppCompatActivity() {
     // ---------- configurações ----------
     private fun showSettings() {
         if (settingsPanel != null || editing) return
+        val purple = Color.parseColor("#7B4FC0")
+        val pink = Color.parseColor("#FF5C9A")
+        val lilac = Color.parseColor("#EADFFB")
+        val soft = Color.parseColor("#8A78B0")
+
         val dim = FrameLayout(this).apply {
             setBackgroundColor(Color.argb(160, 15, 8, 40))
             isClickable = true
@@ -8176,9 +8236,34 @@ class GameActivity : AppCompatActivity() {
             background = rounded(Color.parseColor("#FFF7FB"), 26, Color.parseColor("#F3C6DC"), 2)
             setPadding(dp(22), dp(16), dp(22), dp(18))
         }
-        val purple = Color.parseColor("#7B4FC0")
-        val pink = Color.parseColor("#FF5C9A")
-        val lilac = Color.parseColor("#EADFFB")
+
+        fun section(text: String) = TextView(this).apply {
+            this.text = text
+            textSize = 13f
+            setTextColor(soft)
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            setPadding(0, dp(12), 0, dp(6))
+            layoutParams = LinearLayout.LayoutParams(-1, -2)
+        }
+
+        // linha com N botões de escolha; "sel" devolve qual está ativo
+        fun choiceRow(labels: List<String>, sel: () -> Int, pick: (Int) -> Unit): LinearLayout {
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            val bs = labels.map { pillButton(it, lilac, purple) }
+            fun paint() {
+                bs.forEachIndexed { i, b ->
+                    val on = i == sel()
+                    b.background = rounded(if (on) pink else lilac, 24)
+                    b.setTextColor(if (on) Color.WHITE else purple)
+                }
+            }
+            bs.forEachIndexed { i, b ->
+                b.setOnClickListener { pick(i); paint() }
+                row.addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
+            }
+            paint()
+            return row
+        }
 
         card.addView(TextView(this).apply {
             text = "★  Configurações  ★"
@@ -8187,31 +8272,85 @@ class GameActivity : AppCompatActivity() {
             gravity = Gravity.CENTER
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         })
-        card.addView(TextView(this).apply {
-            text = "Tela do jogo"
+
+        // tela
+        card.addView(section("Tela do jogo"))
+        card.addView(
+            choiceRow(listOf("Como está", "Tela cheia"),
+                { if (prefs.getBoolean("tela_cheia", false)) 1 else 0 },
+                { prefs.edit().putBoolean("tela_cheia", it == 1).apply(); applyFrame() }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
+        // transparência dos controles
+        val pct = TextView(this).apply {
             textSize = 13f
-            setTextColor(Color.parseColor("#8A78B0"))
-            setPadding(0, dp(12), 0, dp(6))
-        })
-
-        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val bNormal = pillButton("Como está", lilac, purple)
-        val bFull = pillButton("Tela cheia", lilac, purple)
-        fun paint() {
-            val full = prefs.getBoolean("tela_cheia", false)
-            bNormal.background = rounded(if (full) lilac else pink, 24)
-            bNormal.setTextColor(if (full) purple else Color.WHITE)
-            bFull.background = rounded(if (full) pink else lilac, 24)
-            bFull.setTextColor(if (full) Color.WHITE else purple)
+            setTextColor(soft)
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
-        bNormal.setOnClickListener { prefs.edit().putBoolean("tela_cheia", false).apply(); applyFrame(); paint() }
-        bFull.setOnClickListener { prefs.edit().putBoolean("tela_cheia", true).apply(); applyFrame(); paint() }
-        paint()
-        val rp = LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(4), 0, dp(4), 0) }
-        row.addView(bNormal, rp)
-        row.addView(bFull, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(4), 0, dp(4), 0) })
-        card.addView(row, LinearLayout.LayoutParams(-1, -2))
+        fun pctText(v: Int) = "Transparência dos controles: $v%"
+        pct.text = pctText(prefs.getInt("opacidade", 100))
+        pct.setPadding(0, dp(12), 0, dp(2))
+        card.addView(pct, LinearLayout.LayoutParams(-1, -2))
+        val seek = SeekBar(this).apply {
+            max = 80   // 20% .. 100%
+            progress = prefs.getInt("opacidade", 100) - 20
+            progressTintList = ColorStateList.valueOf(pink)
+            thumbTintList = ColorStateList.valueOf(pink)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(s: SeekBar?, p: Int, fromUser: Boolean) {
+                    val v = p + 20
+                    overlay.alpha = v / 100f
+                    pct.text = pctText(v)
+                }
+                override fun onStartTrackingTouch(s: SeekBar?) {}
+                override fun onStopTrackingTouch(s: SeekBar?) {
+                    prefs.edit().putInt("opacidade", (s?.progress ?: 80) + 20).apply()
+                }
+            })
+        }
+        card.addView(seek, LinearLayout.LayoutParams(-1, -2))
 
+        // vibração
+        card.addView(section("Vibração ao tocar"))
+        card.addView(
+            choiceRow(listOf("Ligada", "Desligada"),
+                { if (prefs.getBoolean("vibrar", true)) 0 else 1 },
+                { prefs.edit().putBoolean("vibrar", it == 0).apply() }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
+        // slots de save state
+        card.addView(section("Slot do save state (ícones Save Card / Load Cart)"))
+        card.addView(
+            choiceRow(listOf("1", "2", "3", "4"),
+                { slot() - 1 },
+                { prefs.edit().putInt("slot", it + 1).apply() }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
+        // backup do save
+        card.addView(section("Backup do save do jogo"))
+        val bk = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val bExp = pillButton("Exportar", lilac, purple)
+        bExp.setOnClickListener {
+            lifecycleScope.launch {
+                try {
+                    val b = retroView.serializeSRAM()
+                    if (b.isNotEmpty()) sramFile.writeBytes(b)
+                } catch (_: Throwable) {
+                }
+                if (sramFile.exists()) exportLauncher.launch("kirby_amazing_mirror.sav")
+                else toast("Ainda não há save para exportar")
+            }
+        }
+        val bImp = pillButton("Importar", lilac, purple)
+        bImp.setOnClickListener { importLauncher.launch(arrayOf("*/*")) }
+        bk.addView(bExp, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
+        bk.addView(bImp, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
+        card.addView(bk, LinearLayout.LayoutParams(-1, -2))
+
+        // HUD e fechar
         val bHud = pillButton("Editar HUD (mover e redimensionar)", purple, Color.WHITE)
         bHud.setOnClickListener { closeSettings(); startEdit() }
         card.addView(bHud, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
@@ -8220,8 +8359,15 @@ class GameActivity : AppCompatActivity() {
         bClose.setOnClickListener { closeSettings() }
         card.addView(bClose, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
 
-        val w = min(root.width * 0.6f, dp(400).toFloat()).toInt()
-        dim.addView(card, FrameLayout.LayoutParams(w, -2, Gravity.CENTER))
+        val scroll = ScrollView(this).apply {
+            isVerticalScrollBarEnabled = false
+            addView(card, ViewGroup.LayoutParams(-1, -2))
+        }
+        val w = min(root.width * 0.62f, dp(420).toFloat()).toInt()
+        dim.addView(scroll, FrameLayout.LayoutParams(w, -2, Gravity.CENTER).apply {
+            topMargin = dp(10)
+            bottomMargin = dp(10)
+        })
         root.addView(dim, FrameLayout.LayoutParams(-1, -1))
         settingsPanel = dim
     }
@@ -8267,6 +8413,7 @@ class GameActivity : AppCompatActivity() {
 
     private fun startEdit() {
         editing = true
+        overlay.alpha = 1f   // durante a edição, mostra os controles sem transparência
         overlay.setEditMode(true)
         editBar.visibility = View.VISIBLE
         editBar.bringToFront()
@@ -8275,6 +8422,7 @@ class GameActivity : AppCompatActivity() {
     private fun endEdit() {
         editing = false
         overlay.setEditMode(false)
+        overlay.alpha = prefs.getInt("opacidade", 100) / 100f
         editBar.visibility = View.GONE
     }
 
@@ -8300,23 +8448,25 @@ class GameActivity : AppCompatActivity() {
 
     @OptIn(DelicateCoroutinesApi::class)
     private fun saveSram() {
-        if (!::retroView.isInitialized) return
+        if (!::retroView.isInitialized || blockSramSave) return
         GlobalScope.launch(Dispatchers.IO) {
             try {
                 val bytes = retroView.serializeSRAM()
-                if (bytes.isNotEmpty()) sramFile.writeBytes(bytes)
+                if (bytes.isNotEmpty() && !blockSramSave) sramFile.writeBytes(bytes)
             } catch (_: Throwable) {
             }
         }
     }
 
     private fun saveState() {
+        val f = stateFile()
+        val n = slot()
         lifecycleScope.launch {
             try {
                 val bytes = retroView.serializeState()
                 if (bytes.isNotEmpty()) {
-                    stateFile.writeBytes(bytes)
-                    toast("Estado salvo")
+                    f.writeBytes(bytes)
+                    toast("Estado salvo no slot $n")
                 } else toast("Falha ao salvar o estado")
             } catch (e: Throwable) {
                 toast("Erro ao salvar o estado")
@@ -8325,14 +8475,16 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun loadState() {
-        if (!stateFile.exists()) {
-            toast("Nenhum estado salvo")
+        val f = stateFile()
+        val n = slot()
+        if (!f.exists()) {
+            toast("Slot $n está vazio")
             return
         }
         lifecycleScope.launch {
             try {
-                retroView.unserializeState(stateFile.readBytes())
-                toast("Estado carregado")
+                retroView.unserializeState(f.readBytes())
+                toast("Estado do slot $n carregado")
             } catch (e: Throwable) {
                 toast("Erro ao carregar o estado")
             }
