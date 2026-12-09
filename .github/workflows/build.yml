@@ -30,12 +30,22 @@ jobs:
         with:
           gradle-version: 8.5
 
-      # Tenta até 4 vezes: o Maven às vezes responde "429 Too Many Requests"
+      # Tenta de novo só se for erro de rede (Maven "429"); erro de código aparece resumido
       - name: Compilar (release)
         run: |
+          set -o pipefail
           for i in 1 2 3 4; do
-            gradle assembleRelease --no-daemon && exit 0
-            echo "Tentativa $i falhou. Aguardando antes de tentar de novo..."
+            if gradle assembleRelease --no-daemon --console=plain 2>&1 | tee build.log; then
+              exit 0
+            fi
+            if grep -q "^e: " build.log; then
+              echo ""
+              echo "=========== ERROS DE COMPILAÇÃO ==========="
+              grep "^e: " build.log | sed 's#file:///home/runner/work/[^/]*/[^/]*/##'
+              echo "==========================================="
+              exit 1
+            fi
+            echo "Falha de rede/Maven na tentativa $i. Aguardando para tentar de novo..."
             sleep $((i * 30))
           done
           exit 1
