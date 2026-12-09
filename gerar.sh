@@ -7270,6 +7270,38 @@ import kotlin.concurrent.thread
 import kotlin.math.min
 import kotlin.math.sin
 
+// Este app só roda o Kirby & The Amazing Mirror: confere o cabeçalho da ROM de GBA
+object RomCheck {
+    /** Título "AGB KIRBY AM" (0xA0) e código do jogo "B8K?" (0xAC): E=EUA, P=Europa, J=Japão */
+    fun isAmazingMirror(f: File): Boolean {
+        return try {
+            f.inputStream().use { input ->
+                val h = ByteArray(0xB0)
+                var n = 0
+                while (n < h.size) {
+                    val r = input.read(h, n, h.size - n)
+                    if (r < 0) return false
+                    n += r
+                }
+                val title = String(h, 0xA0, 12, Charsets.US_ASCII)
+                val code = String(h, 0xAC, 4, Charsets.US_ASCII)
+                title.startsWith("AGB KIRBY AM") && code.startsWith("B8K")
+            }
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    /** Se uma ROM de outro jogo estava carregada, guarda os saves dela como .bak (não apaga nada) */
+    fun quarantineOldData(dir: File) {
+        val nomes = listOf("kirby.srm", "kirby.state", "kirby_state_2.state", "kirby_state_3.state", "kirby_state_4.state")
+        for (n in nomes) {
+            val f = File(dir, n)
+            if (f.exists()) f.renameTo(File(dir, "$n.bak"))
+        }
+    }
+}
+
 // Fundo de céu estrelado com estrelinhas piscando
 class StarsBg(ctx: Context) : View(ctx) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -7482,6 +7514,11 @@ class MainActivity : AppCompatActivity() {
     private fun romFile() = File(filesDir, "rom.gba")
 
     private fun refresh() {
+        if (romFile().exists() && !RomCheck.isAmazingMirror(romFile())) {
+            // sobrou uma ROM de outro jogo: remove
+            romFile().delete()
+            RomCheck.quarantineOldData(filesDir)
+        }
         val ok = romFile().exists() && romFile().length() > 0
         play.isEnabled = ok
         play.alpha = if (ok) 1f else 0.45f
@@ -7494,7 +7531,7 @@ class MainActivity : AppCompatActivity() {
             play.scaleX = 1f
             play.scaleY = 1f
             statusTitle.text = "Nenhuma ROM carregada"
-            statusSub.text = "Toque em \"Escolher ROM\" e selecione o arquivo .gba"
+            statusSub.text = "Toque em \"Escolher ROM\" e selecione o Kirby & The Amazing Mirror (.gba)"
         }
     }
 
@@ -7503,9 +7540,24 @@ class MainActivity : AppCompatActivity() {
         statusSub.text = "Aguarde um instante"
         thread {
             try {
+                val tmp = File(filesDir, "rom.tmp")
                 contentResolver.openInputStream(uri)!!.use { input ->
-                    romFile().outputStream().use { out -> input.copyTo(out) }
+                    tmp.outputStream().use { out -> input.copyTo(out) }
                 }
+                if (!RomCheck.isAmazingMirror(tmp)) {
+                    tmp.delete()
+                    runOnUiThread {
+                        Toast.makeText(
+                            this,
+                            "Essa ROM não é o Kirby & The Amazing Mirror. Este app só roda esse jogo.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                        refresh()
+                    }
+                    return@thread
+                }
+                romFile().delete()
+                tmp.renameTo(romFile())
                 val nome = contentResolver.query(uri, null, null, null, null)?.use { c ->
                     val i = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
                     if (c.moveToFirst() && i >= 0) c.getString(i) else null
@@ -7917,6 +7969,7 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.graphics.Typeface
 import android.widget.Button
 import android.widget.LinearLayout
@@ -8129,6 +8182,13 @@ class GameActivity : AppCompatActivity() {
             finish()
             return
         }
+        if (!RomCheck.isAmazingMirror(rom)) {
+            rom.delete()
+            RomCheck.quarantineOldData(filesDir)
+            Toast.makeText(this, "Esta ROM não é o Kirby & The Amazing Mirror. Escolha a ROM certa no menu.", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
         sramFile = File(filesDir, "kirby.srm")
 
         val data = GLRetroViewData(this).apply {
@@ -8300,7 +8360,7 @@ class GameActivity : AppCompatActivity() {
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(s: SeekBar?, p: Int, fromUser: Boolean) {
                     val v = p + 20
-                    overlay.alpha = v / 100f
+                    this@GameActivity.overlay.alpha = v / 100f
                     pct.text = pctText(v)
                 }
                 override fun onStartTrackingTouch(s: SeekBar?) {}
@@ -8336,7 +8396,7 @@ class GameActivity : AppCompatActivity() {
         bExp.setOnClickListener {
             lifecycleScope.launch {
                 try {
-                    val b = retroView.serializeSRAM()
+                    val b = withContext(Dispatchers.IO) { retroView.serializeSRAM() }
                     if (b.isNotEmpty()) sramFile.writeBytes(b)
                 } catch (_: Throwable) {
                 }
@@ -8463,7 +8523,7 @@ class GameActivity : AppCompatActivity() {
         val n = slot()
         lifecycleScope.launch {
             try {
-                val bytes = retroView.serializeState()
+                val bytes = withContext(Dispatchers.IO) { retroView.serializeState() }
                 if (bytes.isNotEmpty()) {
                     f.writeBytes(bytes)
                     toast("Estado salvo no slot $n")
@@ -8483,7 +8543,8 @@ class GameActivity : AppCompatActivity() {
         }
         lifecycleScope.launch {
             try {
-                retroView.unserializeState(f.readBytes())
+                val data = f.readBytes()
+                withContext(Dispatchers.IO) { retroView.unserializeState(data) }
                 toast("Estado do slot $n carregado")
             } catch (e: Throwable) {
                 toast("Erro ao carregar o estado")
