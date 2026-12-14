@@ -10662,6 +10662,7 @@ class GameActivity : AppCompatActivity() {
     private var fast = false
     private var blockSramSave = false
     private var started = false
+    private lateinit var tint: View
     private var padX = 0
     private var padY = 0
     private class Cheat(var on: Boolean, val name: String, val code: String)
@@ -10823,6 +10824,9 @@ class GameActivity : AppCompatActivity() {
 
         frame = FrameLayout(this)
         frame.addView(retroView, FrameLayout.LayoutParams(-1, -1))
+        tint = View(this)
+        frame.addView(tint, FrameLayout.LayoutParams(-1, -1))
+        applyTone()
         root.addView(frame, FrameLayout.LayoutParams(10, 10))
         root.addView(overlay, FrameLayout.LayoutParams(-1, -1))
         buildEditBar()
@@ -10839,9 +10843,8 @@ class GameActivity : AppCompatActivity() {
         handler.postDelayed({
             started = true
             applyShader(false)
-            applyCoreVars(false)
             rvCall("setAudioEnabled", !prefs.getBoolean("mudo", false))
-            pushCheats(loadCheats())
+            applyCheats(loadCheats())
             resumeAuto()
         }, 1500)
     }
@@ -10978,19 +10981,12 @@ class GameActivity : AppCompatActivity() {
             LinearLayout.LayoutParams(-1, -2)
         )
 
-        // cores e mistura de quadros
+        // tom de cor estilo tela do GBA (camada translúcida sobre o jogo)
         card.addView(section("Cores do jogo"))
         card.addView(
-            choiceRow(listOf("Originais", "Tela do GBA"),
-                { if (prefs.getBoolean("cor_gba", false)) 1 else 0 },
-                { prefs.edit().putBoolean("cor_gba", it == 1).apply(); applyCoreVars(true) }),
-            LinearLayout.LayoutParams(-1, -2)
-        )
-        card.addView(section("Mistura de quadros (reduz o pisca dos sprites)"))
-        card.addView(
-            choiceRow(listOf("Desligada", "Ligada"),
-                { if (prefs.getBoolean("mistura", false)) 1 else 0 },
-                { prefs.edit().putBoolean("mistura", it == 1).apply(); applyCoreVars(true) }),
+            choiceRow(listOf("Originais", "GBA suave", "GBA forte"),
+                { prefs.getInt("tom", 0).coerceIn(0, 2) },
+                { prefs.edit().putInt("tom", it).apply(); applyTone() }),
             LinearLayout.LayoutParams(-1, -2)
         )
 
@@ -11141,20 +11137,15 @@ class GameActivity : AppCompatActivity() {
         if (show) toast("Esse filtro só vale quando você abrir o jogo de novo")
     }
 
-    private fun setCoreVar(key: String, value: String): Boolean = try {
-        val vc = Class.forName("com.swordfish.libretrodroid.Variable")
-        val v = vc.getConstructor(String::class.java, String::class.java).newInstance(key, value)
-        val arr = java.lang.reflect.Array.newInstance(vc, 1)
-        java.lang.reflect.Array.set(arr, 0, v)
-        rvCall("updateVariables", arr)
-    } catch (e: Throwable) {
-        false
-    }
-
-    private fun applyCoreVars(show: Boolean) {
-        val a = setCoreVar("mgba_color_correction", if (prefs.getBoolean("cor_gba", false)) "GBA" else "OFF")
-        val b = setCoreVar("mgba_interframe_blending", if (prefs.getBoolean("mistura", false)) "mix" else "OFF")
-        if (show && !(a && b)) toast("Opção indisponível nesta versão do núcleo")
+    // "Tela do GBA": a tela original era mais escura e esmaecida. O núcleo mGBA do libretro não tem
+    // correção de cor, então o app põe uma camada cinza-azulada translúcida sobre a imagem.
+    private fun applyTone() {
+        if (!::tint.isInitialized) return
+        when (prefs.getInt("tom", 0).coerceIn(0, 2)) {
+            1 -> { tint.setBackgroundColor(Color.argb(36, 70, 74, 86)); tint.visibility = View.VISIBLE }
+            2 -> { tint.setBackgroundColor(Color.argb(66, 70, 74, 86)); tint.visibility = View.VISIBLE }
+            else -> tint.visibility = View.GONE
+        }
     }
 
     private fun ffSpeed() = prefs.getInt("ff", 2).coerceIn(2, 4)
@@ -11269,8 +11260,25 @@ class GameActivity : AppCompatActivity() {
         prefs.edit().putString("cheats", list.joinToString("\n") { (if (it.on) "1" else "0") + "|" + it.name + "|" + it.code }).apply()
     }
 
-    private fun pushCheats(list: List<Cheat>) {
-        list.forEachIndexed { i, c -> rvCall("setCheat", i, c.on, c.code) }
+    // O núcleo mGBA ignora o "ligado/desligado" de cada código: o jeito certo é limpar tudo
+    // (resetCheat) e enviar de novo só os códigos ligados. Roda na thread do jogo.
+    private fun applyCheats(list: List<Cheat>): Boolean {
+        return try {
+            val cls = Class.forName("com.swordfish.libretrodroid.LibretroDroid")
+            val reset = cls.getMethod("resetCheat")
+            val set = cls.getMethod("setCheat", Int::class.javaPrimitiveType, Boolean::class.javaPrimitiveType, String::class.java)
+            val codes = list.filter { it.on }.map { it.code }
+            retroView.queueEvent {
+                try {
+                    reset.invoke(null)
+                    codes.forEachIndexed { i, code -> set.invoke(null, i, true, code) }
+                } catch (_: Throwable) {
+                }
+            }
+            true
+        } catch (e: Throwable) {
+            false
+        }
     }
 
     private fun showCheats() {
@@ -11334,15 +11342,14 @@ class GameActivity : AppCompatActivity() {
                 bt.setOnClickListener {
                     c.on = !c.on
                     saveCheats(list)
-                    rvCall("setCheat", i, c.on, c.code)
+                    applyCheats(list)
                     refresh()
                 }
                 val bd = pillButton("Apagar", lilac, purple, 13f)
                 bd.setOnClickListener {
-                    list.forEachIndexed { j, x -> rvCall("setCheat", j, false, x.code) }
                     list.removeAt(i)
                     saveCheats(list)
-                    pushCheats(list)
+                    applyCheats(list)
                     refresh()
                 }
                 row.addView(bt, LinearLayout.LayoutParams(-2, -2).apply { setMargins(dp(6), 0, dp(4), 0) })
@@ -11380,7 +11387,7 @@ class GameActivity : AppCompatActivity() {
                 val c = Cheat(true, if (nm.isEmpty()) "Código " + (list.size + 1) else nm, code)
                 list.add(c)
                 saveCheats(list)
-                val ok = rvCall("setCheat", list.size - 1, true, c.code)
+                val ok = applyCheats(list)
                 fName.setText("")
                 fCode.setText("")
                 refresh()
