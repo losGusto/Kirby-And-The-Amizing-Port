@@ -1,4 +1,4 @@
-# # 🌸 Kirby & The Amazing Port
+## 🌸 Kirby & The Amazing Port
 
 # 🇺🇸 English
 
