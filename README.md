@@ -1,12 +1,12 @@
-🌸 Kirby & The Amazing Port
+# # 🌸 Kirby & The Amazing Port
 
-🇺🇸 English
+# 🇺🇸 English
 
 Kirby & The Amazing Port is an Android port of Kirby & The Amazing Mirror, originally released for the Game Boy Advance (GBA).
 
 The application uses the mGBA core through LibretroDroid, providing a customized emulation experience with touchscreen controls, configurable settings, save systems, and a beautiful pastel pixel-art aesthetic.
 
-✨ Features
+# ✨ Features
 
 - 🎮 Emulation powered by mGBA.
 - 📱 Android interface.
@@ -18,7 +18,7 @@ The application uses the mGBA core through LibretroDroid, providing a customized
 - 📂 Save import and export.
 - 🌌 Immersive fullscreen mode.
 
-🏠 Main Menu
+# 🏠 Main Menu
 
 - Choose ROM (.gba).
 - PLAY button.
@@ -36,7 +36,7 @@ Supported Game Versions
 
 Only Kirby & The Amazing Mirror ROMs are accepted.
 
-🎮 On-Screen Controls
+# 🎮 On-Screen Controls
 
 - D-Pad.
 - A and B buttons.
@@ -49,7 +49,7 @@ Only Kirby & The Amazing Mirror ROMs are accepted.
 
 No virtual analog stick.
 
-⚙️ In-Game Settings
+# ⚙️ In-Game Settings
 
 Display
 
@@ -71,7 +71,7 @@ Save Settings
 - Select the active slot.
 - Import and export game saves.
 
-💾 Save System
+# 💾 Save System
 
 Normal Save (SRAM)
 
@@ -85,7 +85,7 @@ Save States
 - Save and load game states.
 - Slot selection through settings.
 
-🔝 In-Game Shortcuts
+# 🔝 In-Game Shortcuts
 
 - ⚙️ Settings.
 - ⏩ 2x Fast Forward.
@@ -93,7 +93,7 @@ Save States
 - 💾 Save State.
 - 📂 Load State.
 
-🌷 Visual Design
+# 🌷 Visual Design
 
 - Pastel pixel-art interface.
 - Custom icons and cover.
@@ -102,7 +102,7 @@ Save States
 - Retro-inspired buttons.
 - Android-friendly layout.
 
-📱 Requirements
+# 📱 Requirements
 
 Requirement| Information
 Platform| Android
@@ -113,7 +113,7 @@ Emulator core| mGBA
 Integration| LibretroDroid
 ROM format| ".gba"
 
-🔨 Build System
+# 🔨 Build System
 
 The APK is automatically generated using GitHub Actions.
 
@@ -130,13 +130,13 @@ N represents the workflow run number.
 
 Run the Build APK workflow in the GitHub Actions tab to generate the APK.
 
-🎮 ROM Disclaimer
+# 🎮 ROM Disclaimer
 
 No ROM files are included in this repository.
 
 Users must provide their own copy of Kirby & The Amazing Mirror in ".gba" format.
 
-❤️ Credits
+# ❤️ Credits
 
 - mGBA — Game Boy Advance emulation core.
 - LibretroDroid — Libretro integration for Android.
@@ -144,13 +144,13 @@ Users must provide their own copy of Kirby & The Amazing Mirror in ".gba" format
 
 ---
 
-🇧🇷 Português
+# 🇧🇷 Português
 
 Kirby & The Amazing Port é um port para Android de Kirby & The Amazing Mirror, originalmente lançado para Game Boy Advance (GBA).
 
 O aplicativo utiliza o núcleo mGBA, através do LibretroDroid, oferecendo uma experiência de emulação personalizada com controles touchscreen, configurações ajustáveis, sistema de salvamento e uma estética em pixel art pastel.
 
-✨ Funcionalidades
+# ✨ Funcionalidades
 
 - 🎮 Emulação utilizando o núcleo mGBA.
 - 📱 Interface para Android.
@@ -162,7 +162,7 @@ O aplicativo utiliza o núcleo mGBA, através do LibretroDroid, oferecendo uma e
 - 📂 Importação e exportação de saves.
 - 🌌 Modo imersivo em tela cheia.
 
-🏠 Menu Inicial
+# 🏠 Menu Inicial
 
 - Escolher ROM (.gba).
 - Botão JOGAR.
@@ -180,7 +180,7 @@ Versões Aceitas
 
 Somente ROMs de Kirby & The Amazing Mirror são aceitas.
 
-🎮 Controles na Tela
+# 🎮 Controles na Tela
 
 - D-Pad direcional.
 - Botões A e B.
@@ -193,7 +193,7 @@ Somente ROMs de Kirby & The Amazing Mirror são aceitas.
 
 Não possui analógico virtual.
 
-⚙️ Configurações Durante o Jogo
+# ⚙️ Configurações Durante o Jogo
 
 Tela
 
@@ -215,7 +215,7 @@ Configurações de Save
 - Seleção do slot ativo.
 - Importação e exportação de saves.
 
-💾 Sistema de Salvamento
+# 💾 Sistema de Salvamento
 
 Save Normal (SRAM)
 
@@ -229,7 +229,7 @@ Save States
 - Salvar e carregar estados do jogo.
 - Seleção de slot pelas configurações.
 
-🔝 Atalhos Durante o Jogo
+# 🔝 Atalhos Durante o Jogo
 
 - ⚙️ Configurações.
 - ⏩ Avanço rápido 2x.
@@ -237,7 +237,7 @@ Save States
 - 💾 Salvar estado.
 - 📂 Carregar estado.
 
-🌷 Identidade Visual
+# 🌷 Identidade Visual
 
 - Interface em pixel art pastel.
 - Ícones e capa personalizados.
@@ -246,7 +246,7 @@ Save States
 - Botões com aparência retrô.
 - Layout adaptado para Android.
 
-📱 Requisitos
+# 📱 Requisitos
 
 Requisito| Informação
 Plataforma| Android
@@ -257,7 +257,7 @@ Núcleo| mGBA
 Integração| LibretroDroid
 Formato da ROM| ".gba"
 
-🔨 Sistema de Compilação
+# 🔨 Sistema de Compilação
 
 O APK é gerado automaticamente utilizando GitHub Actions.
 
@@ -274,13 +274,13 @@ N representa o número de execução do workflow.
 
 Execute o workflow Build APK na aba Actions do GitHub para gerar o APK.
 
-🎮 Aviso Sobre a ROM
+# 🎮 Aviso Sobre a ROM
 
 Nenhuma ROM é distribuída neste repositório.
 
 Cada usuário deve fornecer sua própria cópia de Kirby & The Amazing Mirror no formato ".gba".
 
-❤️ Créditos
+# ❤️ Créditos
 
 - mGBA — Núcleo de emulação de Game Boy Advance.
 - LibretroDroid — Integração do Libretro com Android.
