@@ -9907,7 +9907,7 @@ object RomCheck {
 
     /** Se uma ROM de outro jogo estava carregada, guarda os saves dela como .bak (não apaga nada) */
     fun quarantineOldData(dir: File) {
-        val nomes = listOf("kirby.srm", "kirby.state", "kirby_state_2.state", "kirby_state_3.state", "kirby_state_4.state")
+        val nomes = listOf("kirby.srm", "kirby.state", "kirby_state_2.state", "kirby_state_3.state", "kirby_state_4.state", "kirby_auto.state")
         for (n in nomes) {
             val f = File(dir, n)
             if (f.exists()) f.renameTo(File(dir, "$n.bak"))
@@ -10233,6 +10233,18 @@ class TouchOverlay(
     private val prefs = context.getSharedPreferences("k", 0)
     private var fastOn = false
 
+    // Esconde D-pad, A, B, L, R, Select e Start (mantém os ícones do topo): bom para usar controle físico
+    var hideGame = false
+        set(v) {
+            field = v
+            if (v) {
+                for (id in down) if (id !in actions) onKey(id, false)
+                down.retainAll(actions)
+                if (dx != 0 || dy != 0) { dx = 0; dy = 0; onDpad(0, 0) }
+            }
+            invalidate()
+        }
+
     private var editMode = false
     private var selected: Btn? = null
     private var dragging = false
@@ -10382,12 +10394,12 @@ class TouchOverlay(
                 val y = e.getY(i)
                 val ddx = x - dp.cx
                 val ddy = y - dp.cy
-                if (hypot(ddx, ddy) <= dp.rw * 1.5f) {
+                if (!hideGame && hypot(ddx, ddy) <= dp.rw * 1.5f) {
                     val dead = dp.rw * 0.28f
                     if (ddx > dead) nx = 1 else if (ddx < -dead) nx = -1
                     if (ddy > dead) ny = 1 else if (ddy < -dead) ny = -1
                 }
-                for (b in btns) if (b.id != "DPAD" && hit(b, x, y)) now += b.id
+                for (b in btns) if (b.id != "DPAD" && (!hideGame || b.id in actions) && hit(b, x, y)) now += b.id
             }
         }
 
@@ -10517,14 +10529,16 @@ class TouchOverlay(
 
     override fun onDraw(c: Canvas) {
         if (btns.isEmpty()) return
-        for (b in btns) drawBtn(c, b)
+        for (b in btns) if (!hideGame || editMode || b.id in actions) drawBtn(c, b)
 
         val l = get("L"); val r = get("R"); val a = get("A"); val bb = get("B"); val st = get("START")
+        if (!hideGame || editMode) {
         label(c, listOf("HUB DO ESPELHO", "/ VOLTAR"), l.cx + l.rw + u * 1.4f, l.cy, Paint.Align.LEFT)
         label(c, listOf("CHAMAR /"), r.cx - r.rw - u * 1.4f, r.cy, Paint.Align.RIGHT)
         label(c, listOf("A (PULAR /", "FLUTUAR)"), a.cx + a.rw + u * 1.4f, a.cy, Paint.Align.LEFT)
         label(c, listOf("B (ATAQUE /", "INALAR)"), bb.cx - bb.rw - u * 1.4f, bb.cy + u * 1.5f, Paint.Align.RIGHT)
         label(c, listOf("START", "(PAUSAR / MENU)"), st.cx + st.rw + u * 1.6f, st.cy, Paint.Align.LEFT)
+        }
 
         // modo de edição: contorno tracejado no controle selecionado
         if (editMode) {
@@ -10576,6 +10590,14 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import android.content.ContentValues
+import android.graphics.Bitmap
+import android.provider.MediaStore
+import android.text.InputType
+import android.view.InputDevice
+import android.view.MotionEvent
+import android.view.PixelCopy
+import android.widget.EditText
 import com.swordfish.libretrodroid.GLRetroView
 import com.swordfish.libretrodroid.GLRetroViewData
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -10639,6 +10661,10 @@ class GameActivity : AppCompatActivity() {
     private var editing = false
     private var fast = false
     private var blockSramSave = false
+    private var started = false
+    private var padX = 0
+    private var padY = 0
+    private class Cheat(var on: Boolean, val name: String, val code: String)
     private val prefs by lazy { getSharedPreferences("k", 0) }
     private val handler = Handler(Looper.getMainLooper())
     private val autoSave = object : Runnable {
@@ -10670,6 +10696,7 @@ class GameActivity : AppCompatActivity() {
                 } else {
                     blockSramSave = true   // impede o jogo atual de sobrescrever o save importado
                     sramFile.writeBytes(bytes)
+                    File(filesDir, "kirby_auto.state").delete()
                     Toast.makeText(this, "Save importado! Abra o jogo de novo.", Toast.LENGTH_LONG).show()
                     finish()
                 }
@@ -10757,6 +10784,9 @@ class GameActivity : AppCompatActivity() {
             if (sramFile.exists()) saveRAMState = sramFile.readBytes()
         }
 
+        // filtro de imagem escolhido (por reflexão: se a biblioteca não tiver, o jogo abre normal)
+        shaderObj(shaderName())?.let { callOn(data, "setShader", it) }
+
         retroView = GLRetroView(this, data)
         lifecycle.addObserver(retroView)
 
@@ -10774,8 +10804,8 @@ class GameActivity : AppCompatActivity() {
                 when (id) {
                     "FF" -> {
                         fast = !fast
-                        retroView.frameSpeed = if (fast) 2 else 1
-                        toast(if (fast) "Velocidade 2x" else "Velocidade normal")
+                        retroView.frameSpeed = if (fast) ffSpeed() else 1
+                        toast(if (fast) "Velocidade ${ffSpeed()}x" else "Velocidade normal")
                     }
                     "EXIT" -> finish()
                     "SAVE" -> saveState()
@@ -10785,6 +10815,7 @@ class GameActivity : AppCompatActivity() {
             }
         )
         overlay.alpha = prefs.getInt("opacidade", 100) / 100f
+        overlay.hideGame = prefs.getBoolean("esconder", false)
 
         root = FrameLayout(this)
         gameBg = GameBg(this)
@@ -10804,6 +10835,15 @@ class GameActivity : AppCompatActivity() {
                 applyFrame()
             }
         })
+
+        handler.postDelayed({
+            started = true
+            applyShader(false)
+            applyCoreVars(false)
+            rvCall("setAudioEnabled", !prefs.getBoolean("mudo", false))
+            pushCheats(loadCheats())
+            resumeAuto()
+        }, 1500)
     }
 
     // ---------- modo de tela: "como está" (moldura) ou tela cheia ----------
@@ -10929,6 +10969,67 @@ class GameActivity : AppCompatActivity() {
         }
         card.addView(seek, LinearLayout.LayoutParams(-1, -2))
 
+        // filtro de imagem
+        card.addView(section("Filtro de imagem"))
+        card.addView(
+            choiceRow(listOf("Padrão", "Nítido", "LCD", "CRT"),
+                { prefs.getInt("filtro", 0).coerceIn(0, 3) },
+                { prefs.edit().putInt("filtro", it).apply(); applyShader(true) }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
+        // cores e mistura de quadros
+        card.addView(section("Cores do jogo"))
+        card.addView(
+            choiceRow(listOf("Originais", "Tela do GBA"),
+                { if (prefs.getBoolean("cor_gba", false)) 1 else 0 },
+                { prefs.edit().putBoolean("cor_gba", it == 1).apply(); applyCoreVars(true) }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+        card.addView(section("Mistura de quadros (reduz o pisca dos sprites)"))
+        card.addView(
+            choiceRow(listOf("Desligada", "Ligada"),
+                { if (prefs.getBoolean("mistura", false)) 1 else 0 },
+                { prefs.edit().putBoolean("mistura", it == 1).apply(); applyCoreVars(true) }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
+        // som
+        card.addView(section("Som"))
+        card.addView(
+            choiceRow(listOf("Ligado", "Mudo"),
+                { if (prefs.getBoolean("mudo", false)) 1 else 0 },
+                { prefs.edit().putBoolean("mudo", it == 1).apply(); rvCall("setAudioEnabled", it == 0) }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
+        // velocidade do avanço rápido
+        card.addView(section("Velocidade do avanço rápido (ícone de velocidade)"))
+        card.addView(
+            choiceRow(listOf("2x", "3x", "4x"),
+                { ffSpeed() - 2 },
+                { prefs.edit().putInt("ff", it + 2).apply(); applyFf() }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
+        // controles na tela
+        card.addView(section("Controles na tela"))
+        card.addView(
+            choiceRow(listOf("Mostrar", "Esconder (usar controle físico)"),
+                { if (prefs.getBoolean("esconder", false)) 1 else 0 },
+                { prefs.edit().putBoolean("esconder", it == 1).apply(); overlay.hideGame = (it == 1) }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
+        // continuar de onde parou
+        card.addView(section("Continuar de onde parou ao abrir o jogo"))
+        card.addView(
+            choiceRow(listOf("Desligado", "Ligado"),
+                { if (prefs.getBoolean("retomar", false)) 1 else 0 },
+                { prefs.edit().putBoolean("retomar", it == 1).apply() }),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+
         // vibração
         card.addView(section("Vibração ao tocar"))
         card.addView(
@@ -10968,6 +11069,22 @@ class GameActivity : AppCompatActivity() {
         bk.addView(bImp, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
         card.addView(bk, LinearLayout.LayoutParams(-1, -2))
 
+        // ferramentas
+        card.addView(section("Ferramentas"))
+        val tools = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val bCheat = pillButton("Trapaças", lilac, purple)
+        bCheat.setOnClickListener { showCheats() }
+        val bShot = pillButton("Capturar tela", lilac, purple)
+        bShot.setOnClickListener {
+            closeSettings()
+            handler.postDelayed({ takeScreenshot() }, 250)
+        }
+        val bReset = pillButton("Reiniciar", lilac, purple)
+        bReset.setOnClickListener { confirmReset() }
+        for (b in listOf(bCheat, bShot, bReset))
+            tools.addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
+        card.addView(tools, LinearLayout.LayoutParams(-1, -2))
+
         // HUD e fechar
         val bHud = pillButton("Editar HUD (mover e redimensionar)", purple, Color.WHITE)
         bHud.setOnClickListener { closeSettings(); startEdit() }
@@ -10982,6 +11099,308 @@ class GameActivity : AppCompatActivity() {
             addView(card, ViewGroup.LayoutParams(-1, -2))
         }
         val w = min(root.width * 0.62f, dp(420).toFloat()).toInt()
+        dim.addView(scroll, FrameLayout.LayoutParams(w, -2, Gravity.CENTER).apply {
+            topMargin = dp(10)
+            bottomMargin = dp(10)
+        })
+        root.addView(dim, FrameLayout.LayoutParams(-1, -1))
+        settingsPanel = dim
+    }
+
+    // ---------- recursos extras ----------
+    // Chamadas por reflexão: se a biblioteca não tiver o recurso, o app continua funcionando
+
+    private fun callOn(target: Any, name: String, vararg args: Any?): Boolean {
+        return try {
+            val m = target.javaClass.methods.firstOrNull { it.name == name && it.parameterTypes.size == args.size }
+                ?: return false
+            m.invoke(target, *args)
+            true
+        } catch (e: Throwable) {
+            false
+        }
+    }
+
+    private fun rvCall(name: String, vararg args: Any?): Boolean {
+        if (!::retroView.isInitialized) return false
+        return callOn(retroView, name, *args)
+    }
+
+    private fun shaderObj(name: String): Any? = try {
+        Class.forName("com.swordfish.libretrodroid.ShaderConfig\$" + name).getField("INSTANCE").get(null)
+    } catch (e: Throwable) {
+        null
+    }
+
+    private fun shaderName(): String =
+        listOf("Default", "Sharp", "LCD", "CRT")[prefs.getInt("filtro", 0).coerceIn(0, 3)]
+
+    private fun applyShader(show: Boolean) {
+        val o = shaderObj(shaderName())
+        if (o != null && rvCall("setShader", o)) return
+        if (show) toast("Esse filtro só vale quando você abrir o jogo de novo")
+    }
+
+    private fun setCoreVar(key: String, value: String): Boolean = try {
+        val vc = Class.forName("com.swordfish.libretrodroid.Variable")
+        val v = vc.getConstructor(String::class.java, String::class.java).newInstance(key, value)
+        val arr = java.lang.reflect.Array.newInstance(vc, 1)
+        java.lang.reflect.Array.set(arr, 0, v)
+        rvCall("updateVariables", arr)
+    } catch (e: Throwable) {
+        false
+    }
+
+    private fun applyCoreVars(show: Boolean) {
+        val a = setCoreVar("mgba_color_correction", if (prefs.getBoolean("cor_gba", false)) "GBA" else "OFF")
+        val b = setCoreVar("mgba_interframe_blending", if (prefs.getBoolean("mistura", false)) "mix" else "OFF")
+        if (show && !(a && b)) toast("Opção indisponível nesta versão do núcleo")
+    }
+
+    private fun ffSpeed() = prefs.getInt("ff", 2).coerceIn(2, 4)
+
+    private fun applyFf() {
+        if (fast) retroView.frameSpeed = ffSpeed()
+    }
+
+    // ----- reiniciar -----
+    private fun confirmReset() {
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Reiniciar o jogo?")
+            .setMessage("O jogo volta para a tela inicial. O que você já salvou no jogo continua salvo.")
+            .setPositiveButton("Reiniciar") { _, _ ->
+                if (rvCall("reset")) {
+                    closeSettings()
+                    toast("Jogo reiniciado")
+                } else toast("Não consegui reiniciar")
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    // ----- continuar de onde parou -----
+    private fun autoFile() = File(filesDir, "kirby_auto.state")
+
+    private fun resumeAuto() {
+        if (!prefs.getBoolean("retomar", false)) return
+        val f = autoFile()
+        if (!f.exists()) return
+        lifecycleScope.launch {
+            try {
+                val data = f.readBytes()
+                withContext(Dispatchers.IO) { retroView.unserializeState(data) }
+                toast("Continuando de onde você parou")
+            } catch (e: Throwable) {
+                toast("Não consegui retomar o jogo")
+            }
+        }
+    }
+
+    @OptIn(DelicateCoroutinesApi::class)
+    private fun saveAuto() {
+        if (!started || blockSramSave || !::retroView.isInitialized) return
+        if (!prefs.getBoolean("retomar", false)) return
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                val bytes = retroView.serializeState()
+                if (bytes.isNotEmpty() && !blockSramSave) autoFile().writeBytes(bytes)
+            } catch (_: Throwable) {
+            }
+        }
+    }
+
+    // ----- captura de tela -----
+    private fun takeScreenshot() {
+        if (Build.VERSION.SDK_INT < 26) {
+            toast("Capturar a tela precisa do Android 8 ou superior")
+            return
+        }
+        try {
+            val w = retroView.width
+            val h = retroView.height
+            if (w <= 0 || h <= 0) {
+                toast("Não consegui capturar a tela")
+                return
+            }
+            val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val sv = retroView as android.view.SurfaceView
+            PixelCopy.request(sv, bmp, PixelCopy.OnPixelCopyFinishedListener { res ->
+                if (res == PixelCopy.SUCCESS) saveShot(bmp) else toast("Não consegui capturar a tela")
+            }, handler)
+        } catch (e: Throwable) {
+            toast("Não consegui capturar a tela")
+        }
+    }
+
+    private fun saveShot(bmp: Bitmap) {
+        try {
+            val name = "Kirby_" + System.currentTimeMillis() + ".png"
+            if (Build.VERSION.SDK_INT >= 29) {
+                val cv = ContentValues().apply {
+                    put(MediaStore.Images.Media.DISPLAY_NAME, name)
+                    put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/KirbyAmazingPort")
+                }
+                val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv)!!
+                contentResolver.openOutputStream(uri)!!.use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                toast("Captura salva na galeria (pasta KirbyAmazingPort)")
+            } else {
+                val dir = File(getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES), "KirbyAmazingPort")
+                dir.mkdirs()
+                File(dir, name).outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                toast("Captura salva em " + dir.absolutePath)
+            }
+        } catch (e: Throwable) {
+            toast("Erro ao salvar a captura")
+        }
+    }
+
+    // ----- trapaças (GameShark / Action Replay) -----
+    private fun loadCheats(): MutableList<Cheat> {
+        val out = mutableListOf<Cheat>()
+        for (line in prefs.getString("cheats", "")!!.split("\n")) {
+            val p = line.split("|", limit = 3)
+            if (p.size == 3 && p[2].isNotBlank()) out += Cheat(p[0] == "1", p[1], p[2])
+        }
+        return out
+    }
+
+    private fun saveCheats(list: List<Cheat>) {
+        prefs.edit().putString("cheats", list.joinToString("\n") { (if (it.on) "1" else "0") + "|" + it.name + "|" + it.code }).apply()
+    }
+
+    private fun pushCheats(list: List<Cheat>) {
+        list.forEachIndexed { i, c -> rvCall("setCheat", i, c.on, c.code) }
+    }
+
+    private fun showCheats() {
+        closeSettings()
+        val purple = Color.parseColor("#7B4FC0")
+        val pink = Color.parseColor("#FF5C9A")
+        val lilac = Color.parseColor("#EADFFB")
+        val soft = Color.parseColor("#8A78B0")
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
+
+        val dim = FrameLayout(this).apply {
+            setBackgroundColor(Color.argb(160, 15, 8, 40))
+            isClickable = true
+        }
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            background = rounded(Color.parseColor("#FFF7FB"), 26, Color.parseColor("#F3C6DC"), 2)
+            setPadding(dp(22), dp(16), dp(22), dp(18))
+        }
+        card.addView(TextView(this).apply {
+            text = "★  Trapaças  ★"
+            textSize = 20f
+            setTextColor(purple)
+            gravity = Gravity.CENTER
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        })
+        card.addView(TextView(this).apply {
+            text = "Cole códigos GameShark Advance ou Action Replay (uma linha por código). " +
+                "O código precisa ser da mesma versão da sua ROM."
+            textSize = 12f
+            setTextColor(soft)
+            setPadding(0, dp(8), 0, dp(6))
+        })
+
+        val list = loadCheats()
+        val listBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        fun refresh() {
+            listBox.removeAllViews()
+            if (list.isEmpty()) {
+                listBox.addView(TextView(this).apply {
+                    text = "Nenhum código ainda."
+                    textSize = 13f
+                    setTextColor(soft)
+                    setPadding(0, dp(6), 0, dp(6))
+                })
+            }
+            list.forEachIndexed { i, c ->
+                val row = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    setPadding(0, dp(4), 0, dp(4))
+                }
+                row.addView(TextView(this).apply {
+                    text = c.name + "\n" + c.code.replace("+", " + ").take(34)
+                    textSize = 12f
+                    setTextColor(purple)
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+                val bt = pillButton(if (c.on) "Ligado" else "Desligado", if (c.on) pink else lilac,
+                    if (c.on) Color.WHITE else purple, 13f)
+                bt.setOnClickListener {
+                    c.on = !c.on
+                    saveCheats(list)
+                    rvCall("setCheat", i, c.on, c.code)
+                    refresh()
+                }
+                val bd = pillButton("Apagar", lilac, purple, 13f)
+                bd.setOnClickListener {
+                    list.forEachIndexed { j, x -> rvCall("setCheat", j, false, x.code) }
+                    list.removeAt(i)
+                    saveCheats(list)
+                    pushCheats(list)
+                    refresh()
+                }
+                row.addView(bt, LinearLayout.LayoutParams(-2, -2).apply { setMargins(dp(6), 0, dp(4), 0) })
+                row.addView(bd, LinearLayout.LayoutParams(-2, -2))
+                listBox.addView(row)
+            }
+        }
+        refresh()
+        card.addView(listBox, LinearLayout.LayoutParams(-1, -2))
+
+        fun field(hintText: String, multi: Boolean) = EditText(this).apply {
+            hint = hintText
+            textSize = 14f
+            setTextColor(purple)
+            setHintTextColor(soft)
+            background = rounded(Color.WHITE, 14, Color.parseColor("#F3C6DC"), 2)
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            inputType = if (multi)
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
+            else InputType.TYPE_CLASS_TEXT
+            if (multi) minLines = 2
+        }
+        val fName = field("Nome (ex.: Vidas infinitas)", false)
+        val fCode = field("Código (ex.: 1234ABCD 5678)", true)
+        card.addView(fName, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+        card.addView(fCode, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+
+        val bAdd = pillButton("Adicionar código", purple, Color.WHITE)
+        bAdd.setOnClickListener {
+            val code = fCode.text.toString().lines().map { it.trim().uppercase() }.filter { it.isNotEmpty() }.joinToString("+")
+            if (code.isEmpty()) {
+                toast("Digite o código primeiro")
+            } else {
+                val nm = fName.text.toString().replace("|", " ").replace("\n", " ").trim()
+                val c = Cheat(true, if (nm.isEmpty()) "Código " + (list.size + 1) else nm, code)
+                list.add(c)
+                saveCheats(list)
+                val ok = rvCall("setCheat", list.size - 1, true, c.code)
+                fName.setText("")
+                fCode.setText("")
+                refresh()
+                toast(if (ok) "Código ligado" else "Código salvo, mas não consegui ligar nesta versão")
+            }
+        }
+        card.addView(bAdd, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+
+        val bBack = pillButton("Voltar", lilac, purple)
+        bBack.setOnClickListener {
+            closeSettings()
+            showSettings()
+        }
+        card.addView(bBack, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+
+        val scroll = ScrollView(this).apply {
+            isVerticalScrollBarEnabled = false
+            addView(card, ViewGroup.LayoutParams(-1, -2))
+        }
+        val w = min(root.width * 0.7f, dp(460).toFloat()).toInt()
         dim.addView(scroll, FrameLayout.LayoutParams(w, -2, Gravity.CENTER).apply {
             topMargin = dp(10)
             bottomMargin = dp(10)
@@ -11062,6 +11481,7 @@ class GameActivity : AppCompatActivity() {
         super.onPause()
         handler.removeCallbacks(autoSave)
         saveSram()
+        saveAuto()
     }
 
     @OptIn(DelicateCoroutinesApi::class)
@@ -11123,13 +11543,59 @@ class GameActivity : AppCompatActivity() {
         }
     }
 
-    // Controle físico (Bluetooth/USB)
+    // Controle físico (Bluetooth/USB): botões, D-pad, analógico e atalhos
+    //   R2 = segurar para avanço rápido | R3 = salvar estado | L3 = carregar estado
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (::retroView.isInitialized && KeyEvent.isGamepadButton(event.keyCode)) {
-            retroView.sendKeyEvent(event.action, event.keyCode, 0)
-            return true
+        if (::retroView.isInitialized) {
+            val k = event.keyCode
+            when (k) {
+                KeyEvent.KEYCODE_BUTTON_R2 -> {
+                    retroView.frameSpeed = if (event.action == KeyEvent.ACTION_DOWN) ffSpeed() else if (fast) ffSpeed() else 1
+                    return true
+                }
+                KeyEvent.KEYCODE_BUTTON_THUMBR -> {
+                    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) saveState()
+                    return true
+                }
+                KeyEvent.KEYCODE_BUTTON_THUMBL -> {
+                    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) loadState()
+                    return true
+                }
+            }
+            val fromPad = (event.source and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD ||
+                (event.source and InputDevice.SOURCE_DPAD) == InputDevice.SOURCE_DPAD
+            val isDir = k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN ||
+                k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT
+            if (KeyEvent.isGamepadButton(k) || (fromPad && isDir)) {
+                retroView.sendKeyEvent(event.action, k, 0)
+                return true
+            }
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    // Analógico esquerdo e direcional do controle funcionam como D-pad
+    override fun onGenericMotionEvent(e: MotionEvent): Boolean {
+        if (::retroView.isInitialized &&
+            (e.source and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK &&
+            e.action == MotionEvent.ACTION_MOVE
+        ) {
+            var x = e.getAxisValue(MotionEvent.AXIS_HAT_X)
+            var y = e.getAxisValue(MotionEvent.AXIS_HAT_Y)
+            if (x == 0f && y == 0f) {
+                x = e.getAxisValue(MotionEvent.AXIS_X)
+                y = e.getAxisValue(MotionEvent.AXIS_Y)
+            }
+            val nx = if (x > 0.5f) 1 else if (x < -0.5f) -1 else 0
+            val ny = if (y > 0.5f) 1 else if (y < -0.5f) -1 else 0
+            if (nx != padX || ny != padY) {
+                padX = nx
+                padY = ny
+                retroView.sendMotionEvent(GLRetroView.MOTION_SOURCE_DPAD, nx.toFloat(), ny.toFloat(), 0)
+            }
+            return true
+        }
+        return super.onGenericMotionEvent(e)
     }
 }
 EOF
