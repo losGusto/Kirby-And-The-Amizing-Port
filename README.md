@@ -1,12 +1,12 @@
-## 🌸 Kirby & The Amazing Port
+# 🌸 Kirby & The Amazing Port
 
-# 🇺🇸 English
+## 🇺🇸 English
 
 Kirby & The Amazing Port is an Android port of Kirby & The Amazing Mirror, originally released for the Game Boy Advance (GBA).
 
 The application uses the mGBA core through LibretroDroid, providing a customized emulation experience with touchscreen controls, configurable settings, save systems, and a beautiful pastel pixel-art aesthetic.
 
-# ✨ Features
+### ✨ Features
 
 - 🎮 Emulation powered by mGBA.
 - 📱 Android interface.
@@ -18,7 +18,7 @@ The application uses the mGBA core through LibretroDroid, providing a customized
 - 📂 Save import and export.
 - 🌌 Immersive fullscreen mode.
 
-# 🏠 Main Menu
+### 🏠 Main Menu
 
 - Choose ROM (.gba).
 - PLAY button.
@@ -36,7 +36,7 @@ Supported Game Versions
 
 Only Kirby & The Amazing Mirror ROMs are accepted.
 
-# 🎮 On-Screen Controls
+### 🎮 On-Screen Controls
 
 - D-Pad.
 - A and B buttons.
@@ -49,7 +49,7 @@ Only Kirby & The Amazing Mirror ROMs are accepted.
 
 No virtual analog stick.
 
-# ⚙️ In-Game Settings
+### ⚙️ In-Game Settings
 
 Display
 
@@ -71,7 +71,7 @@ Save Settings
 - Select the active slot.
 - Import and export game saves.
 
-# 💾 Save System
+### 💾 Save System
 
 Normal Save (SRAM)
 
